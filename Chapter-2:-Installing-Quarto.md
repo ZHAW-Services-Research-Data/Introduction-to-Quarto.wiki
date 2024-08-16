@@ -4,22 +4,29 @@ Before you can start using Quarto, you will need to install it on your system. I
 ## 2.1. Installation of dependencies
 If you wish to use Quarto in combination of either R or Python, you first need to verify that the programming language and an editor are installed. For R, we recommend the installation of Rstudio, and for Python an editor such as Visual Studio Code and/or Jupyter, as these editors have built-in support for Quarto file editing.
 
-### Installing R/Rstudio
-#### ZHAW Devices
+### 2.1.1 Installing R/Rstudio
+#### 2.1.1.1 ZHAW Devices
 * On ZHAW devices, you can install R and Rstudio through the softwarecenter:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_001_Rstudio.png]]
 * Make sure to first install R, and only then Rstudio.
 
-#### Personal Windows devices
+#### 2.1.1.2 Personal devices
+* To configure a personal device, you can install R by downloading the correct install from the cran (Comprehensive R Archive Network) website [here](https://cran.rstudio.com/). Be sure to select the appropriate version for your operating system.
+* Then, you can download the installer for Rstudio from [this site](https://posit.co/download/rstudio-desktop/), and run it. 
 
-#### Personal Mac/Linux devices
+### 2.1.2 Installing Python and Python editor
 
-### Installing Python and Python editor
-#### ZHAW Devices
+#### 2.1.2.1 ZHAW Devices
 * On ZHAW Devices, you can again install Python via the software center.
 * It is possible to install either a stand-alone version of Python, or the Anaconda package, which comes with a suite of tools.
 * We recommend using the latter (Anaconda) approach, as both Visual Studio Code and Jupyter will be installed along with it.
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_002_Python.png]]
+
+#### 2.1.2.2 Personal devices
+* Also for personal devices, we recommend to install Anaconda, as it comes with Jupyter and Visual Studio code included. The instructions for your device can be found under the [following link](https://docs.anaconda.com/anaconda/install/).
+* Should you prefer, you can also install the stand-alone version of Python [here](https://www.python.org/downloads/), and then install Visual Studio Code from the [following link](https://code.visualstudio.com/download), and/or Jupyter from [this link](https://jupyter.org/install).
+* Note that for many devices (especially Unix based systems), a version of Python may already be installed. To check whether Python is already installed, you can run the following code in your terminal/PowerShell:
+`python --version`
 
 There are two approaches that you can use for installing Quarto:
 
