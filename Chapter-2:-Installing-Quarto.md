@@ -28,11 +28,33 @@ If you wish to use Quarto in combination of either R or Python, you first need t
 * Note that for many devices (especially Unix based systems), a version of Python may already be installed. To check whether Python is already installed, you can run the following code in your terminal/PowerShell:
 `python --version`
 
+## 2.2 Installing Quarto
 There are two approaches that you can use for installing Quarto:
 
 1. Installing the CLI (command line) interface: this option will allow you to use Quarto from the command line (PowerShell for Windows; terminal for Linux/Mac).
 1. Installing the package for your preferred statistical/data analysis software: this option allows you to use Quarto directly using your preferred statistical/data analysis software. 
 
 Both methods have different advantages. Installing Quarto for your preferred data analysis language (R, Python) will allow you to start working immediately with Quarto for that programming language, but it will not be available for other languages. Nonetheless, we generally recommend this approach, as it will be the most straightforward method to start using Quarto for you work. Both installation processes are described below.
+
+### 2.2.1 Installing Quarto for your preferred programming language
+
+#### 2.2.1.1 R
+* To install Quarto for R, open Rstudio, and run the following line of code:
+`install.packagges("quarto")`
+* Afterwards, you can load the package using the code:
+`library(quarto)`
+
+#### 2.2.1.2 Python
+* To install Quarto for Python, you need to use the appropriate code, depending on whether you used the stand-alone or Anaconda installer
+    * For Anaconda, open your terminal/Powershell, and use the code:
+`conda install conda-forge::r-quarto`
+    * For the stand-alone Python installation, open your terminal/Powershell, and use the code:
+`pip install quarto`
+* After the installation has been completed, you can load the package by open a python script, and using the code:
+`import quarto`
+
+### 2.2.2 Installing Quarto CLI
+* To install the CLI, you can navigate to [this page](https://quarto.org/docs/get-started/), download the appropriate installer for your system, and run it. 
+* Note that for ZHAW devices, you may need additional admin rights to install Quarto this way (these can be requested through the Software center).
 
 
