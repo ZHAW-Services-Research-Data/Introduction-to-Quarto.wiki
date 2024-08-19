@@ -261,4 +261,8 @@ One final note on the syntax of Markdown is the use of escaping characters. In t
 
 In contrast, if we place escape characters in front of the asterisks, the asterisks themselves will not be interpreted, and instead be displayed as text. Therefore this syntax: `\*\*This text is not bold\*\*`, will be displayed as non-bold text, with the asterisks on both sides:
 
-\**This text is not bold\**
+\*\*This text is not bold\*\*
+
+## 3.9 Further information
+
+Now that you've had an introduction in Markdown syntax, we can start creating some Quarto documents. If you require any more information, you can check out the [extended syntax](https://www.markdownguide.org/extended-syntax/) section on the Markdown website, or if you have other problems that you can't resolve, feel free to contact ZHAW Services Researchdata for additional support.
