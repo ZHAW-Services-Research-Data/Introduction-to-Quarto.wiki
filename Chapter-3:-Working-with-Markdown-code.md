@@ -64,3 +64,13 @@ For a text that is both bold and italic
 Note that you can also use the commands to make letters inside a word bold or italic, but only using asterisks, not using underscores! For example:
 * `This is it*ali*c and this is b**old**d`: This is it*ali*c and this is b**ol**d
 * `This is not it_ali_c but this is b**old**d`: This is not it_ali_c but this is b**ol**d
+
+3.3.2 Underlined
+
+Markdown does not have explicit syntax for underlined text, therefore it is generally recommended to use bold and italic instead for emphasis. Should you really need some underlined text, you can resort to html code, as it is also interpreted by markdown. For example, the command:
+
+`<u>This text would me made underlined using html syntax</u>`
+
+is rendered as:
+
+<u>This text would me made underlined using html syntax</u>
