@@ -244,4 +244,4 @@ Would be rendered as:
 One can also import any images into the Markdown document. This is exactly what also has been done for these introduction materials, whenever you see an image embedded in the text. Note that all of those images are stored within the Github repository, and can be added, by referencing them through Markdown syntax.
 
 To reference an image, you can 
-![The Quarto rendering process](images/Image_002_Python.png)
+![The Quarto rendering process](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_002_Python.png)
