@@ -93,3 +93,13 @@ You can even created nested block quotes, by following up a first block quote (e
 
 > This is the outer block quote
 >> This is the inner block quote
+
+### 3.4.2 Code snippets
+
+Similarly, you can embed code snippets in your code, using the backtick symbol, for example:
+> `This is a code snippet`
+
+This is rendered is markdown as:
+`This is a code snippet`
+
+You may note, this is the exact code, we have so far used in this introduction, whenever we showed an example of a command/code.
