@@ -49,4 +49,4 @@ Often, you may wish to highlight certain aspects of your texts, by making the te
 For example, to create an italic text, you can use the following options:
 * `This is *option 1*`: This is *option 1*
 * `This is _option 2_`: This is _option 1_
-* `But this doesn't work*`: But this doesn't work*
+* `But this _doesn't work*`: But this _doesn't work*
