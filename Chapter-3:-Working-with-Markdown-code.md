@@ -110,13 +110,27 @@ Often, we may also want to list or enumerate items in our documents. Here, markd
 
 ### 3.5.1 Unordered lists
 
-Unordered lists can be created using asterisk (*), plus (+), or dash (-) symbols, followed by a whitespace, for example `* `. Each line starting with such a symbol plus whitespace will be interpreted as a list element. Note that it does not matter which symbol you use, and you can even use multiple symbols in a single list: they will all simply be interpreted as list symbols, as long as they follow one after the other, without an empty line after an element. Adding an empty line or linebreak, will end the list. For example, the following Markdown example:
+Unordered lists can be created using asterisk (*), plus (+), or dash (-) symbols, followed by a whitespace, for example `* `. Each line starting with such a symbol plus whitespace will be interpreted as a list element. Note that it does not matter which symbol you use, as long as you use the same symbol for one list: they will all simply be interpreted as list symbols. as long as they follow one after the other, without an empty line after an element. For example, the following Markdown example:
 
 \* First list element
-\- Second list element
-\+ Third list element
+\* Second list element
+\* Third list element
 
 will be converted into the following list:
 * First list element
 * Second list element
 * Third list element
+
+Adding an empty line or linebreak, will end the list, or using a different symbol, will start a new list. For example:
+\* First list element
+
+\* Second list element
+\- Third list element
+
+will be interpreted as three lists, each containing a single element:
+\* First list element
+
+\* Second list element
+\- Third list element
+
+Note how the space between the different lines is larger than in for the first example.
