@@ -212,3 +212,23 @@ Which looks like this, when rendered:
         * First element level 3 <br>
         * Second element level 3 <br>
 *  Third element level 1 <br>
+
+### 3.5.4 Mixing list types
+Note that when creating list types, it is also possible to mix both ordered and unordered lists. For example, the following case:
+
+\* First element level 1 <br>
+\* Second element level 1 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;1\. First element level 2 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;1\. Second element level 2 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\* First element level 3 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\* Second element level 3 <br>
+\*  Third element level 1 <br>
+
+Would be rendered as:
+* First element level 1 <br>
+* Second element level 1 <br>
+    1. First element level 2 <br>
+    1. Second element level 2 <br>
+        * First element level 3 <br>
+        * Second element level 3 <br>
+*  Third element level 1 <br>
