@@ -253,3 +253,12 @@ We may also want to add links and addresses to our text, either literal, or unde
 Sometimes, especially when link addresses are very long, we may want to have them hidden under a text. Say for example that we want to refer to the figure we embedded before, adding the entire link will break up the flow of the text quite badly. In this case, we can format the link, almost the same way as we embedded the figure, but now be removing the exclamation mark. For example, say that I want to reference that figure using the text [this link](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_003_Process.png), we can do this by using the syntax `[this link](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_003_Process.png)`. Note that you now can simply click "this link", in the previous sentence, to navigate to the figure.
 
 An additional benefit, of using this approach, is that we can also format this text with the link further. For example, if I want to display that you can email ZHAW Services research data, I can create a bold version, by formatting the link with the syntax we saw before. I could write, please **[contact us here](mailto:researchdata@zhaw.ch)**, to create a bold link text. This specific example, is achieved with the syntax `**[contact us here](mailto:researchdata@zhaw.ch)**`
+
+## 3.8 Escaping characters
+One final note on the syntax of Markdown is the use of escaping characters. In the previous segments, we've seen many uses of symbols to create formatted texts in Markdown. However, what happens, if you want to display those characters in your text. For example, how comes that the examples for the lists were in the first example not interpreted, but in the second case, they were interpreted and formatted? This is where escape characters come in. These character allow us to tell Markdown, to ignore whatever symbol follows next. As in several other languages/syntaxes, the Markdown escape character is the backslash `\`. For example, if I have the following syntax `*This text is bold*`, it will be rendered as a bold text:
+
+*This text is bold*
+
+In contrast, if we place escape characters in front of the asterisks, the asterisks themselves will not be interpreted, and instead be displayed as text. Therefore this syntax: `\*This text is not bold\*`, will be displayed as non-bold text, with the asterisks on both sides:
+
+\*This text is not bold\*
