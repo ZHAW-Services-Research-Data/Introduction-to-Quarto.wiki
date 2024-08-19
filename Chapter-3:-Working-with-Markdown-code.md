@@ -97,7 +97,7 @@ You can even created nested block quotes, by following up a first block quote (e
 ### 3.4.2 Code snippets
 
 Similarly, you can embed code snippets in your code, using the backtick symbol, for example:
-> `This is a code snippet`
+\`This is a code snippet\`
 
 This is rendered is markdown as:
 `This is a code snippet`
