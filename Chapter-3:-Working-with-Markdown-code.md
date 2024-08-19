@@ -6,10 +6,12 @@ Note that Markdown and its syntax is used in a suite of applications, not just f
 # 3.1 General guidelines and best practices
 Before getting into specific examples, here are a list of best practices, to keep in mind when using Markdown syntax. Some of these may be clearer after going through the specific types of Markdown commmands and code, but we have placed this list at the start, as an easy reference in case you need a refresher.
 
-* For clarity, it is typically recommended to separate different parts of your document (e.g. headings and texts) using a blank line. For example, use the code: `# Heading
+* For clarity, it is typically recommended to separate different parts of your document (e.g. headings and texts) using a blank line. For example, use the code: 
+`# Heading
 
 Paragraph text
-` to separate the heading from the paragraph itself
+` 
+to separate the heading from the paragraph itself
 * When using specific commands (#, 1. *, etc.), ensure that a whitespace is included after the command, otherwise it may not be interpreted correctly. For example in `# Title example`, the hash symbol (#) will be interpreted as a header command, but in `#Title example`, it will be simply interpreted as part of the text.
 * Be mindful when using whitespaces at the end of text. A double whitespace `  ` at the end of the line will be interpreted as a linebreak, but can easily be missed. If you want to avoid confusion when creating linebreaks, use the `<br>` command.
 
