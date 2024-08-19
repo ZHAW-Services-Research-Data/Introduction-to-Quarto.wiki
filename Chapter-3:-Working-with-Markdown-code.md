@@ -30,9 +30,9 @@ Headings in Markdown can be created using the hash (#) symbol. This allows you t
 
 Paragraphs can simply be created by writing text without any starting command (such as headers). Note that to separate two paragraphs, you need to separate them using an empty line. For example:
 
-Paragraph 1
+This is paragraph 1.
 
-paragraph 2
+This is paragraph 2.
 
 If your paragraph contains line breaks, you can create those either by using a double whitespace, or by including a linebreak `<br>` command. We recommend the latter approach, as it is less prone to error. For example, the text below is an example, where we included a linebreak between the two sentences:
 
