@@ -243,5 +243,6 @@ Would be rendered as:
 ## 3.6 Adding images
 One can also import any images into the Markdown document. This is exactly what also has been done for these introduction materials, whenever you see an image embedded in the text. Note that all of those images are stored within the Github repository, and can be added, by referencing them through Markdown syntax.
 
-To reference an image, you can 
-![The Quarto rendering process](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_002_Python.png)
+To embed an image, you can use the following code `![alt text](folder/filename.png)`. In this code, the part between the square brackets, is the alt text you want to have for your image, and the part between round brackets is the path. Note, that to ensure this works well, the images should be stored in the same folder as the markdown/Quarto file itself (for example in a subfolder called "images". Then, you can refer to the images with the command `![alt text](images/filename.png)`. In case of this github wiki, the code is slightly different, as we now need to refer to the web-address, where the image is stored. In this case, the code for the example below is `![The Quarto rendering process](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_003_Process.png)`. With this code, we can call the image that you saw before, showing the Quarto rendering process.
+
+![The Quarto rendering process](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_003_Process.png)
