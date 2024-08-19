@@ -147,9 +147,9 @@ For example, both:
 
 and 
 
-\1. First element <br>
-\1. Second element <br>
-\1. Third element <br>
+1\. First element <br>
+1\. Second element <br>
+1\. Third element <br>
 
 Will create the same list, namely, first case:
 
@@ -164,12 +164,32 @@ and second case:
 
 However, the example:
 
-\2. First element <br>
-\2. Second element <br>
-\2. Third element <br>
+2\. First element <br>
+2\. Second element <br>
+2\. Third element <br>
 
 will start with the number 2:
 
 2. First element
 2. Second element
 2. Third element
+
+### 3.5.3 Creating multi level lists
+When creating lists, you can also create multiple levels to that list. This is done by adding a tab (4 whitespaces), for each level you wish to add to the list. Say for example, that I wish to create a numbered list with 3 levels, I can do so with:
+
+1\. First element level 1 <br>
+1\. Second element level 1 <br>
+    1\. First element level 2 <br>
+    1\. Second element level 2 <br>
+        1\. First element level 3 <br>
+        1\. Second element level 3 <br>
+1\. Third element level 1 <br>
+
+Which looks like this, when rendered:
+1. First element level 1 <br>
+1. Second element level 1 <br>
+    1. First element level 2 <br>
+    1. Second element level 2 <br>
+        1. First element level 3 <br>
+        1. Second element level 3 <br>
+1. Third element level 1 <br>
