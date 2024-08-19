@@ -77,7 +77,7 @@ is rendered as:
 
 ## 3.4 Quote blocks and code blocks
 
-When creating your Quarto documents, you may want to include text quotes in your text blocks. Markdown has syntax to create both block quotes, and code snippets, that you can use.
+When creating your Quarto documents, you may want to include text quotes in your text blocks. Markdown has syntax to create both block quotes, and code snippets, and code blocks that you can use.
 
 ### 3.4.1 Quote blocks
 Quote blocks are created using the "larger than" (>) symbol, at the start of the line, followed by a whitespace. For example, the code `> This is a block quote.`, can be used, to render the following text, enclosed in a block quote:
@@ -103,6 +103,13 @@ This is rendered is markdown as:
 `This is a code snippet`
 
 You may note, this is the exact code, we have so far used in this introduction, whenever we showed an example of a command/code.
+
+### 3.4.3 Code blocks
+When you need to include longer chunks of code in your text, you may want to use a code block, as the code snippets are only useful for single lines. In Markdown, code blocks are created using indented text (one tab, or four whitespaces). Hence, the importance to avoid whitespaces at the start of regular whitespaces/paragraphs, as it may be wrongly interpreted. For example, the following code block contains three lines of code for the R programming language:
+
+    #Clear memory, and load the tidyverse package
+    rm(list=ls())
+    library(tidyverse)
 
 ## 3.5 Lists
 
