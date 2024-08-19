@@ -42,7 +42,7 @@ In the markdown code, this is written as `This is the first sentence of the para
 
 ## 3.3 Creating emphasis
 
-## 3.3.1 Bold and italic
+### 3.3.1 Bold and italic
 
 Often, you may wish to highlight certain aspects of your texts, by making the text bold, or changing the text to italic. This can be done easily using Markdown, through the use of the asterisk (*) and the underscore (_) symbol. The asterisk and underscore command can be used interchangeably, as long as opening and closing symbols are matched. Depending on the number of symbols used, a text can be made bold (single symbol), italic (two symbols), or both (three symbols).
 
@@ -65,12 +65,31 @@ Note that you can also use the commands to make letters inside a word bold or it
 * `This is it*ali*c and this is b**old**d`: This is it*ali*c and this is b**ol**d
 * `This is not it_ali_c but this is b**old**d`: This is not it_ali_c but this is b**ol**d
 
-3.3.2 Underlined
+### 3.3.2 Underlined text
 
 Markdown does not have explicit syntax for underlined text, therefore it is generally recommended to use bold and italic instead for emphasis. Should you really need some underlined text, you can resort to html code, as it is also interpreted by markdown. For example, the command:
 
-`<u>This text would me made underlined using html syntax</u>`
+`<u>This text would me made underlined using html syntax.</u>`
 
 is rendered as:
 
-<u>This text would me made underlined using html syntax</u>
+<u>This text would me made underlined using html syntax.</u>
+
+## 3.4 Quote blocks and code blocks
+
+When creating your Quarto documents, you may want to include text quotes in your text blocks. Markdown has syntax to create both block quotes, and code snippets, that you can use.
+
+### 3.4.1 Quote blocks
+Quote blocks are created using the "larger than" (>) symbol, at the start of the line, followed by a whitespace. For example, the code `> This is a block quote.`, can be used, to render the following text, enclosed in a block quote:
+
+> This is a block quote.
+
+Note that you can also use this approach to create a multi-line blockquote, simply by writing several subsequent lines starting with the ">" symbol:
+
+> This is the first line of the block quote.
+> And this is the second line
+
+You can even created nested block quotes, by following up a first block quote (e.g. `> This is the outer block quote`), with a second block quote, starting with two (or more if you wish to go to even further levels) ">" symbols (e.g. `>> This is the inner block quote`). The example here, for example, is displayed as:
+
+> This is the outer block quote
+>> This is the inner block quote
