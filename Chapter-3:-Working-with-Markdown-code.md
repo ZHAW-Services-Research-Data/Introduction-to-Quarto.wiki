@@ -24,6 +24,8 @@ Headings in Markdown can be created using the hash (#) symbol. This allows you t
 * `##### Heading level 5`
 * `###### Heading level 6`
 
-Paragraphs can simply be created by writing text without any starting command (such as headers). Note that to separate two paragraphs, you need to separate them using an empty line. For example:
+Paragraphs can simply be created by writing text without any starting command (such as headers). Note that to separate two paragraphs, you need to separate them using an empty line. For example
 
-`{a: 1, b: 2, c: 3}`
+Paragraph 1
+
+paragraph 2
