@@ -137,19 +137,19 @@ will be interpreted as three lists, each containing a single element:
 Note how the space between the different lines is larger than in for the first example.
 
 ### 3.5.2 Ordered lists
-Ordered lists function very similar to the unordered ones, with the main difference, that instead of one of the aforementioned symbols, one has to use numbers, followed by a full stop and whitespace (e.g. `1. `). The exact number does not matter, and can even be repeated, with the one exception that the first element of the list has to start with `1. `. Any subsequent element can be given any number, but note that the list will disregard the value of the number, and simply use subsequent numbers starting from 1 for the first list element.
+Ordered lists function very similar to the unordered ones, with the main difference, that instead of one of the aforementioned symbols, one has to use numbers, followed by a full stop and whitespace (e.g. `1. `). The exact number does not matter, and can even be repeated, with the one exception that the first element of the list has to start with the number you wish to start with. Any subsequent element can be given any number, but note that the list will disregard the value of the number, and simply use subsequent numbers starting from 1 for the first list element.
 
 For example, both:
 
-\1. First element
-\2. Second element
-\3. Third element
+1\. First element <br>
+2\. Second element <br>
+3\. Third element <br>
 
 and 
 
-\1. First element
-\1. Second element
-\1. Third element
+\1. First element <br>
+\1. Second element <br>
+\1. Third element <br>
 
 Will create the same list, namely, first case:
 
@@ -164,11 +164,11 @@ and second case:
 
 However, the example:
 
-\2. First element
-\2. Second element
-\2. Third element
+\2. First element <br>
+\2. Second element <br>
+\2. Third element <br>
 
-will not work:
+will start with the number 2:
 
 2. First element
 2. Second element
