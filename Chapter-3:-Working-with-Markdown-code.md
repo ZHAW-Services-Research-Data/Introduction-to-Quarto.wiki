@@ -4,7 +4,7 @@ As text blocks in Quarto documents consist of Markdown code, it is necessary to 
 
 Note that Markdown and its syntax is used in a suite of applications, not just for Quarto files. This includes, amongst others, documentation of other document types such as readme files, formatting of many websites, and a lot of instant messaging applications, including often used applications such as Discord and Microsoft Teams messages. Even if you yourself are not always writing the Markdown code, it is in the background converted and stored in Markdown Syntax. Even these wiki pages on github, are written using Markdown syntax. Consequently, learning the Markdown syntax has several additional uses, and is definitely worth the effort.
 
-# 3.1 General guidelines and best practices
+## 3.1 General guidelines and best practices
 
 Before getting into specific examples, here are a list of best practices, to keep in mind when using Markdown syntax. Some of these may be clearer after going through the specific types of Markdown commmands and code, but we have placed this list at the start, as an easy reference in case you need a refresher.
 
@@ -13,9 +13,9 @@ Before getting into specific examples, here are a list of best practices, to kee
 * Be mindful when using whitespaces at the end of text. A double whitespace `  ` at the end of the line will be interpreted as a linebreak, but can easily be missed. If you want to avoid confusion when creating linebreaks, use the `<br>` command.
 * Avoid using indentation (whitespaces, tabs), to indent paragraphs. Instead, you can use the html command `&nbsp;` to create a whitespace. 
 
-#3.2 Creating headings and paragraphs
+## 3.2 Creating headings and paragraphs
 
-## 3.2.1 Headings
+### 3.2.1 Headings
 
 Headings in Markdown can be created using the hash (#) symbol. This allows you to create different levels of heading, ranging from 1 (highest level heading) to 6 (lowest level heading), depending on the number of hash symbols that are placed subsequently. Note that to make clear, that the hash symbol(s) represent a heading command, you need to include a whitespace at the end of the sequence of has symbols. For example, the following code can be used to create the six levels of headings.
 
@@ -26,7 +26,7 @@ Headings in Markdown can be created using the hash (#) symbol. This allows you t
 * `##### Heading level 5`
 * `###### Heading level 6`
 
-## 3.2.2 Paragraphs
+### 3.2.2 Paragraphs
 
 Paragraphs can simply be created by writing text without any starting command (such as headers). Note that to separate two paragraphs, you need to separate them using an empty line. For example:
 
@@ -39,3 +39,13 @@ If your paragraph contains line breaks, you can create those either by using a d
 This is the first sentence of the paragraph.<br> And this is the second sentence of the same paragraph.
 
 In the markdown code, this is written as `This is the first sentence of the paragraph.<br> And this is the second sentence of the same paragraph.`
+
+## 3.3 Creating emphasis
+
+## 3.3.1 Bold and italic
+
+Often, you may wish to highlight certain aspects of your texts, by making the text bold, or changing the text to italic. This can be done easily using Markdown, through the use of the asterisk (*) and the underscore (_) symbol. The asterisk and underscore command can be used interchangeably, as long as opening and closing symbols are matched. Depending on the number of symbols used, a text can be made bold (single symbol), italic (two symbols), or both (three symbols).
+
+For example, to create a bold text, you can use the following options:
+* `This is *option 1*`: This is *option 1*
+* `This is _option 2_`: This is _option 1_
