@@ -54,7 +54,7 @@ For example, to create an italic text, you can use the following options:
 Similarly, for bold text:
 * `This is **option 1**`: This is **option 1**
 * `This is __option 2__`: This is __option 1__
-* `But only if _*opening and closing symbol match_*`: You can _*also mix_*
+* `But only if _*opening and closing symbol match_*`: But only if _*opening and closing symbol match_*
 
 For a text that is both bold and italic
 * `You can use ***three times the same symbol***`: You can use ***three times the same symbol***
