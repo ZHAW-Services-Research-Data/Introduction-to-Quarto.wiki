@@ -6,6 +6,18 @@ Note that Markdown and its syntax is used in a suite of applications, not just f
 # 3.1 General guidelines and best practices
 Before getting into specific examples, here are a list of best practices, to keep in mind when using Markdown syntax. Some of these may be clearer after going through the specific types of Markdown commmands and code, but we have placed this list at the start, as an easy reference in case you need a refresher.
 
+* For clarity, it is typically recommended to separate different parts of your document (e.g. headings and texts) using a blank line. For example, use the code: `# Heading
+
+Paragraph text
+` to separate the heading from the paragraph itself
 * When using specific commands (#, 1. *, etc.), ensure that a whitespace is included after the command, otherwise it may not be interpreted correctly. For example in `# Title example`, the hash symbol (#) will be interpreted as a header command, but in `#Title example`, it will be simply interpreted as part of the text.
 * Be mindful when using whitespaces at the end of text. A double whitespace `  ` at the end of the line will be interpreted as a linebreak, but can easily be missed. If you want to avoid confusion when creating linebreaks, use the `<br>` command.
 
+#3.2 Creating headings and paragraphs
+Headings in Markdown can be created using the hash (#) symbol. This allows you to create different levels of heading, ranging from 1 (highest level heading) to 6 (lowest level heading), depending on the number of hash symbols that are placed subsequently. Note that to make clear, that the hash symbol(s) represent a heading command, you need to include a whitespace at the end of the sequence of has symbols. For example, the following code can be used to create the six levels of headings.
+* `# Heading level 1`
+* `## Heading level 2`
+* `### Heading level 3`
+* `#### Heading level 4`
+* `##### Heading level 5`
+* `###### Heading level 6`
