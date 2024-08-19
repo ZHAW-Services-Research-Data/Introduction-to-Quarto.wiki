@@ -135,3 +135,41 @@ will be interpreted as three lists, each containing a single element:
 - Third list element
 
 Note how the space between the different lines is larger than in for the first example.
+
+### 3.5.2 Ordered lists
+Ordered lists function very similar to the unordered ones, with the main difference, that instead of one of the aforementioned symbols, one has to use numbers, followed by a full stop and whitespace (e.g. `1. `). The exact number does not matter, and can even be repeated, with the one exception that the first element of the list has to start with `1. `. Any subsequent element can be given any number, but note that the list will disregard the value of the number, and simply use subsequent numbers starting from 1 for the first list element.
+
+For example, both:
+
+\1. First element
+\2. Second element
+\3. Third element
+
+and 
+
+\1. First element
+\1. Second element
+\1. Third element
+
+Will create the same list, namely, first case:
+
+1. First element
+2. Second element
+3. Third element
+
+and second case:
+1. First element
+1. Second element
+1. Third element
+
+However, the example:
+
+\2. First element
+\2. Second element
+\2. Third element
+
+will not work:
+
+2. First element
+2. Second element
+2. Third element
