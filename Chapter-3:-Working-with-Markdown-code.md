@@ -118,5 +118,5 @@ Unordered lists can be created using asterisk (*), plus (+), or dash (-) symbols
 
 will be converted into the following list:
 * First list element
-- Second list element
-+ Third list element
+* Second list element
+* Third list element
