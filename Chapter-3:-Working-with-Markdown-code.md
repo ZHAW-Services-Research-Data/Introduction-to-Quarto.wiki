@@ -46,6 +46,7 @@ In the markdown code, this is written as `This is the first sentence of the para
 
 Often, you may wish to highlight certain aspects of your texts, by making the text bold, or changing the text to italic. This can be done easily using Markdown, through the use of the asterisk (*) and the underscore (_) symbol. The asterisk and underscore command can be used interchangeably, as long as opening and closing symbols are matched. Depending on the number of symbols used, a text can be made bold (single symbol), italic (two symbols), or both (three symbols).
 
-For example, to create a bold text, you can use the following options:
+For example, to create an italic text, you can use the following options:
 * `This is *option 1*`: This is *option 1*
 * `This is _option 2_`: This is _option 1_
+* `But this doesn't work*`: But this doesn't work*
