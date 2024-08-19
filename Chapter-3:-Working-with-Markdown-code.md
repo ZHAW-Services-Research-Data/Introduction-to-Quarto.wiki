@@ -55,3 +55,11 @@ Similarly, for bold text:
 * `This is **option 1**`: This is **option 1**
 * `This is __option 2__`: This is __option 1__
 * `But only if _*opening and closing symbol match_*`: You can _*also mix_*
+
+For a text that is both bold and italic
+* `You can use ***three times the same symbol***`: You can use ***three times the same symbol***
+* `Or mix _**asterisk and underscore**_`: Or mix _**asterisk and underscore**_
+* `But also here *_*symbols must match**_`: But also here *_*symbols must match**_
+
+Note that you can also use the commands to make letters inside a word bold or italic, for example:
+* `This is it_ali_c and this is b**old**d`: This is it_ali_c and this is b**old**d
