@@ -61,5 +61,6 @@ For a text that is both bold and italic
 * `Or mix _**asterisk and underscore**_`: Or mix _**asterisk and underscore**_
 * `But also here *_*symbols must match**_`: But also here *_*symbols must match**_
 
-Note that you can also use the commands to make letters inside a word bold or italic, for example:
-* `This is it_ali_c and this is b**old**d`: This is it_ali_c and this is b**ol**d
+Note that you can also use the commands to make letters inside a word bold or italic, but only using asterisks, not using underscores! For example:
+* `This is it*ali*c and this is b**old**d`: This is it*ali*c and this is b**ol**d
+* `This is not it_ali_c but this is b**old**d`: This is not it_ali_c but this is b**ol**d
