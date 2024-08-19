@@ -54,5 +54,4 @@ For example, to create an italic text, you can use the following options:
 Similarly, for bold text:
 * `This is **option 1**`: This is **option 1**
 * `This is __option 2__`: This is __option 1__
-* `You can _*also mix*_`: You can _*also mix*_
 * `But only if _*opening and closing symbol match_*`: You can _*also mix_*
