@@ -179,10 +179,10 @@ When creating lists, you can also create multiple levels to that list. This is d
 
 1\. First element level 1 <br>
 1\. Second element level 1 <br>
-    1\. First element level 2 <br>
-    1\. Second element level 2 <br>
-        1\. First element level 3 <br>
-        1\. Second element level 3 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;1\. First element level 2 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;1\. Second element level 2 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1\. First element level 3 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1\. Second element level 3 <br>
 1\. Third element level 1 <br>
 
 Which looks like this, when rendered:
@@ -198,10 +198,10 @@ Similarly, for the unordered list:
 
 \* First element level 1 <br>
 \* Second element level 1 <br>
-    \* First element level 2 <br>
-    \* Second element level 2 <br>
-        \* First element level 3 <br>
-        \* Second element level 3 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;\* First element level 2 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;\* Second element level 2 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\* First element level 3 <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\* Second element level 3 <br>
 \*  Third element level 1 <br>
 
 Which looks like this, when rendered:
