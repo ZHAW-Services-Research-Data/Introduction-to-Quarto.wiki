@@ -193,3 +193,22 @@ Which looks like this, when rendered:
         1. First element level 3 <br>
         1. Second element level 3 <br>
 1. Third element level 1 <br>
+
+Similarly, for the unordered list:
+
+\* First element level 1 <br>
+\* Second element level 1 <br>
+    \* First element level 2 <br>
+    \* Second element level 2 <br>
+        \* First element level 3 <br>
+        \* Second element level 3 <br>
+\*  Third element level 1 <br>
+
+Which looks like this, when rendered:
+* First element level 1 <br>
+* Second element level 1 <br>
+    * First element level 2 <br>
+    * Second element level 2 <br>
+        * First element level 3 <br>
+        * Second element level 3 <br>
+*  Third element level 1 <br>
