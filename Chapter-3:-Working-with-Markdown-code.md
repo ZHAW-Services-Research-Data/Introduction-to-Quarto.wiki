@@ -15,6 +15,8 @@ Before getting into specific examples, here are a list of best practices, to kee
 
 #3.2 Creating headings and paragraphs
 
+## 3.2.1 Headings
+
 Headings in Markdown can be created using the hash (#) symbol. This allows you to create different levels of heading, ranging from 1 (highest level heading) to 6 (lowest level heading), depending on the number of hash symbols that are placed subsequently. Note that to make clear, that the hash symbol(s) represent a heading command, you need to include a whitespace at the end of the sequence of has symbols. For example, the following code can be used to create the six levels of headings.
 
 * `# Heading level 1`
@@ -24,8 +26,16 @@ Headings in Markdown can be created using the hash (#) symbol. This allows you t
 * `##### Heading level 5`
 * `###### Heading level 6`
 
-Paragraphs can simply be created by writing text without any starting command (such as headers). Note that to separate two paragraphs, you need to separate them using an empty line. For example
+## 3.2.2 Paragraphs
+
+Paragraphs can simply be created by writing text without any starting command (such as headers). Note that to separate two paragraphs, you need to separate them using an empty line. For example:
 
 Paragraph 1
 
 paragraph 2
+
+If your paragraph contains line breaks, you can create those either by using a double whitespace, or by including a linebreak `<br>` command. We recommend the latter approach, as it is less prone to error. For example, the text below is an example, where we included a linebreak between the two sentences:
+
+This is the first sentence of the paragraph.<br> And this is the second sentence of the same paragraph.
+
+In the markdown code, this is written as `This is the first sentence of the paragraph.<br> And this is the second sentence of the same paragraph.`
