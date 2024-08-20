@@ -68,3 +68,57 @@ When working in Rstudio, there are two ways in which you can add a code block to
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_018_Insert3.png]]
     * Should you not have the tidyverse package installed on your computer, you can install it by running the code `install.packages("tidyverse")` in R.
 
+### 4.2.2 Setting code block options
+In some cases, we may want to modify the way our code blocks return output or behave. For example, take the case from above, where we loaded the Tidyverse package. If you would open the final html document, you would see that this code returns a bunch of information, such as some warnings and some information of potential conflicts:
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_019_Output.png]]
+
+This may be useful for you to know, but it is likely not informative to include in your report or presentation. You can change the behaviour of code chunks, by adding specific commands, starting with `#|`, at the top of the code chunk. These commands follow YAML syntax, justas the header of the Quarto file, and can be used to a number of effects, some of which we will discuss below. To work through the different options, we will use another exercise document. You can find the .qmd for the document under [this link](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/R_version/Exercise02_CodeOptions/Exercise_02.qmd):
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_020_example.png]]
+
+#### 4.2.2.1: Disabling code chunks and modifying code output
+Several commands can be used to either disable the code chunk itself, or to change how it returns output.
+
+* eval: This options can be used to prevent a code chunk from being run. This can be especially useful, when one is still developing the analyses, and you way want to disable certain steps (e.g. certain analyses, or certain processing steps), without actually removing the code itself. To use this option, add the code `#| eval: false` to the top of your code chunk.
+
+To test this option, add the code `#| eval: false` in the first code block, where we calculate the multiplication. After running the script, we can still see the code, but in contrast to without the option, we no longer see the printed result. The value z does not exist in our script at this point, as the entire chunk of code where it has been calculated is not being evaluated by R, and the printed value is no longer visible.
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_021_example.png]]
+
+* echo: This option determines whether the code itself is included in the final document. It basically gives you an option to hide the code that you write. In contrast to eval, the code is still being run. 
+
+If we, for example, change the option we added before from `#| eval: false` to `#| echo: false`, we can see that the result is being printed, but the code itself is now no longer visible.
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_022_example.png]]
+You can easily test the difference yourself, if you want to test deeper: should you include` #| eval: false` in the first code chunk (remove it elsewhere), and then run the code, it would cause an error, as the third code chunk tries to use the value x, which is now not being created. In contrase, if you add `#| echo: false` to the first block, the code will no longer be visible, but the Quarto file runs normally, as in the background, x is being made.
+
+* output: Echo will only hide the code itself, but not the output that is being produced. To disbale the output of a code chunk, you can add the command `#| output: false` to the top of the code chunk. This disables all output, that our code might produce in the R console.
+
+To test this, we can add the command `#| output: false` to the start of the third code chunk (alongside the `#| echo: false` command). Now, when we run the Quarto file, both the code and the output are no longer visible, but in the background, the commands are still being processed, and the value z has been created. To verify this, make a fourth cell, in which you only include two lines of code:
+* `print("This is the fourth cell"`
+* `print(x)`
+
+After doing so, the value of z (100) should still be printed, but only in this new fourth cell.
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_023_example.png]]
+
+Sometimes, however, we may only want to disable specific types of output from our cells. To give an example, let's remove the echo and output commands from our third cell, where we create and print the vale for z, and instead add thecode `library(tidyverse)` to this code chunk. As you can see, the cell now produces a warning, telling us that there ar esome potential conflicts between the tidyverse package and other R-packages:
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_024_example.png]]
+
+If we include the `#| output: false` command, this warning dissapears, but so does our printed value, that we wanted to keep:
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_025_example.png]]
+
+Here is where the warning and error commands come into play.
+* warning: This command can be used to enable or disable the output of warning messages in R.
+* error: This command can be used to enable or disable the output of error messages in R.
+
+In case you are not familiar with R error and warning messages: errors generally indicate, that a command or piece of code did not run correctly, and leads to a stop of the code. Warnings in contrast, are a more gentle indications, telling us that the code did run, but perhaps not entirely as we expected. For example with the tidyverse package, it is telling us that there are other packages loaded with functions that have the same name as some of the names in the Tidyverse package, which could lead to some confusion or unexpected behaviour. If we now instead of `#| output: false` include the command `#| warning: false`, we can see that the normal output is still being printed, but the warnings are no longer visible:
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_026_example.png]]
+
+Be aware: although it is usually good to disable warnings and errors in the final version of your report, it is usually better to leave them visible while you are working, to avoid potential errors.
+
+* include: one final option for the visibility of output that we can change, is the "include" option. This option is basically a catch-all/override option, to disable any output from our code chunks.
+
+For example, if we add to our third cells the commands `#| warning: true` and `#| include: false`, the warnings as well as regular output will not be show, despite us specifying explicitly that warnings should be printed. This is because the "include" option has now overriden the "warnings" option.
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_026_example.png]]
+
+* fig-cap
+* fig-alt
+* label
+
