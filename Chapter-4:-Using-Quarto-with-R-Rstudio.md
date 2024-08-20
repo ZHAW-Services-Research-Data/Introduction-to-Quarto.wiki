@@ -116,7 +116,7 @@ Be aware: although it is usually good to disable warnings and errors in the fina
 * include: one final option for the visibility of output that we can change, is the "include" option. This option is basically a catch-all/override option, to disable any output from our code chunks.
 
 For example, if we add to our third cells the commands `#| warning: true` and `#| include: false`, the warnings as well as regular output will not be show, despite us specifying explicitly that warnings should be printed. This is because the "include" option has now overriden the "warnings" option.
-[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_026_example.png]]
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_027_example.png]]
 
 * fig-cap
 * fig-alt
