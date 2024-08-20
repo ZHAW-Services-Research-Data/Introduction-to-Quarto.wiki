@@ -38,7 +38,7 @@ We can not start creating a first Quarto document. As discussed before, the reas
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_011_SourceMode.png]]
 * Working in source mode can give some more flexibility and options for editing the code. However, it is perfectly possible to work in either mode, and in the end, it's a matter of preference which mode you choose to work in.
 
-### 4.1.2 Rendering documents
+### 4.1.3 Rendering Quarto documents
 * After creating documents, they are stored as Quarto files, and can show the approximate view of the report in the visual mode. However, the final document (be it word, pdf, or html), will only be created once you render the document.
 * Rendering the document makes it go through the processing steps, as we explained them in Chapter 1.4.2.
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_003_Process.png]]
