@@ -51,3 +51,12 @@ We can not start creating a first Quarto document. As discussed before, the reas
 * For example, for the file we created so far, the output html file should look as follows:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_015_RenderSave3.png]]
 
+## 4.2 Using code blocks
+In this part of the materials, you'll learn how to use code blocks in Quarto documents. Code blocks, containing either Python code, or R code, depending on the environment you are working in, can be used to process commands, to for example perform data processing steps, data analysis, create figures and graphs, or to extract and display results or values from your data/statistical analyses.
+
+As you've seen above, code blocks appear in your Quarto documents as the grey-shaded blocks in the Quarto document, and the final rendered documents:
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_009_CodeBlock.png]]
+
+### 4.2.1 Creating code blocks
+When working in Rstudio, there are two ways in which you can add a code block to your code:
+1. The first option, is to use 
