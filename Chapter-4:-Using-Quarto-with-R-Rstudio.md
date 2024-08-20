@@ -37,3 +37,17 @@ We can not start creating a first Quarto document. As discussed before, the reas
 * This is an example, of what the document looks like, when switching to the "Source mode":
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_011_SourceMode.png]]
 * Working in source mode can give some more flexibility and options for editing the code. However, it is perfectly possible to work in either mode, and in the end, it's a matter of preference which mode you choose to work in.
+
+### 4.1.2 Rendering documents
+* After creating documents, they are stored as Quarto files, and can show the approximate view of the report in the visual mode. However, the final document (be it word, pdf, or html), will only be created once you render the document.
+* Rendering the document makes it go through the processing steps, as we explained them in Chapter 1.4.2.
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_003_Process.png]]
+* In Rstudio, you can render the document, by clicking the "Render" button at the top of our document.
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_012_Render.png]]
+* You can also check the box, that your file should be rendered each time you save your Quarto (.qmd) file.
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_013_RenderSave.png]]
+* After rendering your Quarto file, it will create the output document (alongside some other files, such as a folder with graphs, etc) in the folder where your Quarto file had been saved.
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_014_RenderSave2.png]]
+* For example, for the file we created so far, the output html file should look as follows:
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_015_RenderSave3.png]]
+
