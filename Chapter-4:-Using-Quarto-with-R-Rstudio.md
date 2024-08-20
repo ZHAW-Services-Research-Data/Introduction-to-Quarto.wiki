@@ -59,4 +59,12 @@ As you've seen above, code blocks appear in your Quarto documents as the grey-sh
 
 ### 4.2.1 Creating code blocks
 When working in Rstudio, there are two ways in which you can add a code block to your code:
-1. The first option, is to use 
+1. The first option, is to use the "insert a new code chuck" button, at the top right of the editor:
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_016_Insert.png]]
+    * For the example, we will make a new code chunck, in which we clear the memory of the system, by creating a code chunk, with the code `rm(list=ls())`. This looks as follow in the "Visual mode":
+&nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_017_Insert2.png]]
+    * Note the head of the code blook, containing `{R}`. This tells Quarto, that the respective code chunk is R-code.
+2. The second possibility, is to manually add a code block when using the "Source mode". Remember from the MArkdown chapter, that we can add multi-line code blocks, by enclosing sections of the text with three backticks (\`\`\`) before and after. This is exactly how we also make the code blocks in Quarto, with the one exception, that we need to specify the language of the code. To create an R code block, start your block with `\`\`\`{R}`, and end it with `\`\`\``. In this example, let's create a code block to load the tidyverse package, by adding the code `library(tidyverse)` in the code block:
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_018_Insert3.png]]
+    * Should you not have the tidyverse package installed on your computer, you can install it by running the code `install.packages("tidyverse")` in R.
+
