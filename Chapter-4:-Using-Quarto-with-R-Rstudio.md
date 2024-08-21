@@ -51,8 +51,8 @@ We can not start creating a first Quarto document. As discussed before, the reas
 * For example, for the file we created so far, the output html file should look as follows:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_015_RenderSave3.png]]
 
-## 4.2 Using code blocks
-In this part of the materials, you'll learn how to use code blocks in Quarto documents. Code blocks, containing either Python code, or R code, depending on the environment you are working in, can be used to process commands, to for example perform data processing steps, data analysis, create figures and graphs, or to extract and display results or values from your data/statistical analyses.
+## 4.2 Using code and text blocks
+In this part of the materials, you'll learn how to use code and text blocks in Quarto documents. Code blocks, containing either Python code, or R code, depending on the environment you are working in, can be used to process commands, to for example perform data processing steps, data analysis, create figures and graphs, or to extract and display results or values from your data/statistical analyses. Text blocks, on the other had, are used to write accompanying text to your code blocks. They can be used to comment on your statistical analyses, interpret figures, create structure in your documents using headers, etc.
 
 As you've seen above, code blocks appear in your Quarto documents as the grey-shaded blocks in the Quarto document, and the final rendered documents:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_009_CodeBlock.png]]
@@ -68,14 +68,19 @@ When working in Rstudio, there are two ways in which you can add a code block to
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_018_Insert3.png]]
     * Should you not have the tidyverse package installed on your computer, you can install it by running the code `install.packages("tidyverse")` in R.
 
-### 4.2.2 Setting code block options
+### 4.2.2 Creating/using text blocks
+Creating text blocks in Quarto is very simple: any piece of the quarto document, that is not either the YAML header, or a code block, will be treated as a text block. You can write in the text block using the markdown syntax, discussed in the previous chapter.
+
+In the strictest sense of the word, there are therefore no true text blocks: the entire document is treated as a whole. Contrary to the code blocks, where you can change the behaviour of individual blocks (see the next section), you can't easily change the formatting of a single text block. Instead, if you want to change the formatting of your text, you can either change the global settings of the document, using the YAML header at the top of the qusrto(.qmd) file, or change the formatting of individual lines using the markdown syntax, or html code. Changing global options with the YAML header will be discussed later in this chapter.
+
+### 4.2.3 Setting code block options
 In some cases, we may want to modify the way our code blocks return output or behave. For example, take the case from above, where we loaded the Tidyverse package. If you would open the final html document, you would see that this code returns a bunch of information, such as some warnings and some information of potential conflicts:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_019_Output.png]]
 
 This may be useful for you to know, but it is likely not informative to include in your report or presentation. You can change the behaviour of code chunks, by adding specific commands, starting with `#|`, at the top of the code chunk. These commands follow YAML syntax, justas the header of the Quarto file, and can be used to a number of effects, some of which we will discuss below. To work through the different options, we will use another exercise document. You can find the .qmd for the document under [this link](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/R_version/Exercise02_CodeOptions/Exercise_02.qmd):
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_020_example.png]]
 
-#### 4.2.2.1: Disabling code chunks and modifying code output
+#### 4.2.3.1: Disabling code chunks and modifying code output
 Several commands can be used to either disable the code chunk itself, or to change how it returns output.
 
 * eval: This options can be used to prevent a code chunk from being run. This can be especially useful, when one is still developing the analyses, and you way want to disable certain steps (e.g. certain analyses, or certain processing steps), without actually removing the code itself. To use this option, add the code `#| eval: false` to the top of your code chunk.
@@ -115,10 +120,19 @@ Be aware: although it is usually good to disable warnings and errors in the fina
 
 * include: one final option for the visibility of output that we can change, is the "include" option. This option is basically a catch-all/override option, to disable any output from our code chunks.
 
-For example, if we add to our third cells the commands `#| warning: true` and `#| include: false`, the warnings as well as regular output will not be show, despite us specifying explicitly that warnings should be printed. This is because the "include" option has now overriden the "warnings" option.
+For example, if we add to our third cells the commands `#| warning: true` and `#| include: false`, the warnings as well as regular output will not be show, despite us specifying explicitly that warnings should be printed. This is because the "include" option has now overridden the "warnings" option.
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_027_example.png]]
 
-* fig-cap
-* fig-alt
-* label
+#### 4.2.3.2 Changing labelling options
+The options of code blocks can also be used to change certain labels or names in your document. Here, you have three options you can change.
+* label: This option can be used to assign a label to your code block itself. This can help to create additional structure in your document, and provide some explanation on what the code chunk is being used for. For example, we can use the code `#| label: create_value_x`, to label our first code chunk.
+* fig-cap: This second option can be used to create captions to figures that are being created in a code chunk. For example, we could use the code `#| fig-cap: Fig.1` to create a caption Fig.1 for our figure.
+* fig-alt: This third option can be used to create alternate texts for figures that are being created in a code chunk. For example, we could use the code `#| fig-alt: Histogram` to create an alternative text, describing the figure as a histogram.
+
+These options are primarily used when cross-referencing to specific code blocks or figures, in your document. You may, for example, want to call a specific figure in a later code block, or look for a specific value from a code block.
+
+#### 4.2.3.3 Other code block options
+We provided here an overview of commonly used code block options, but the list we provided is by far not exhaustive. Other options include commands to change figure formatting, change other behaviour in output (for example options for including/excluding messages in the output), reading in files in code chunks, using prompts, etc. We will not discuss all these options here, but you can find a detailed list of all possibilities [under this link](https://quarto.org/docs/reference/cells/cells-knitr.html).
+
+
 
