@@ -141,12 +141,36 @@ The YAML header can be used to change the global options for the formatting of t
 
 Several others can, however, be defined to customize your output. These options can be divided in the following categories:
 
-Options for Quarto rendering process
-Options for adding elements to the document
-Options for changing text formatting
-Options for changing figure/table formatting
+* Options for Quarto rendering process
+* Options for adding elements to the document and language settings
+* Options for changing text formatting
+* Options for changing figure/table formatting
+* global options for code blocks
 
 We will discuss the most important options in the next sections. Keep in mind, that there may be additional options, in case you want to further customize your document. For a more exhaustive list, see [the following link](https://quarto.org/docs/reference/formats/opml.html). To get to know the settings, you can start working with the prepared [Quarto document here](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/R_version/Exercise03_Header/Exercise03.qmd).
 
 ### 4.3.1 Quarto rendering options
+
+### 4.3.2 Adding elements to the document and language settings
+
+#### 4.3.2.1 Adding a table of contents
+Quarto can automatically generate a table of contents for our documents. This table of contents is based on the headings that you have defined in your documents. It is therefore strongly recommended to be consistent with your numbering and header levels, to make sure your table of contents corresponds with the used numbering/ordering if your texts, or even better, to number your sections automatically. To add a table of contents, you can add the command `toc: true` to the YAML header. It should now appear in your document, for example here on the right side of the html output file:
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_029_toc.png]]
+
+Additionally, you can modify the table of contents, by defining to what level of depth (i.e. what level of the headers), the table of contents should be made. For example, adding the command `toc-depth: 3` to the YAML header, will limit the depth of the table of contents to header level 3. Aside from the depth of the table of contents, we can also change its title, using the toc-title command. We can, for example, change the title to "Contents" with the command `toc-title: Contents`:
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_030_toc.png]]
+
+#### 4.3.2.2 Adding numbering of sections
+Standard, the sections (headers) of Quarto documents are not numbered. You can enable automatic numbering of sections in your document, by adding the `number-sections: true` command to the YAML header of your Quarto document. Note how, after setting the numbering to true, the sections are now numbered both in the headers themselves, and in the table of contents.
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_031_numbers.png]]
+
+If you further wish to customize the automatic numbering, you can adjust the starting number using the "offset" option. For example you can start numbering from 3, or from 2.2, you can add the command `number-offset: 2` or `number-offset: [2,1]` to your YAML header. Additionally, you can change the level of your headers as well, for example by changing the second level headers to a first level in the numbering, with the command `shift-heading-level-by: -1`.
+
+### 4.3.3 Text formatting options
+
+### 4.3.4 Figure and table formatting options
+
+### 4.3.5 Global options for code blocks
+In a previous section of this chapter, we discussed how we can define options to 
+
 
