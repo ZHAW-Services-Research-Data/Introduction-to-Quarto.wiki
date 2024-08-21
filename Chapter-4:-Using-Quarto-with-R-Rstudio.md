@@ -4,7 +4,7 @@ In this chapter, we will introduce to you, how to make Quarto documents with R c
 
 Note that the instructions for installing the necessary packages are discussed in chapter 2, so we refer you to this chapter, if you haven't installed Quarto yet on your device.
 
-In this chapter, we will first cover how you can create Quarto documents, how you can customize the output and formatting, and how to add and customize text and code blocks in your document. Then, we will present a number of guided exercises to create template documents using Quarto. The .qmd files of these templates will also be stored on this repository, so you can use them as a basis for creating your own Quart reports, documents, or presentations.
+In this chapter, we will first cover how you can create Quarto documents, how you can customize the output and formatting, and how to add and customize text and code blocks in your document. This part is more theoretical, explaining how you can use and modify Quarto documents. Then, we will present a number of guided exercises to create template documents using Quarto. The idea of these exercises is to create the templates along with the instructions. However, the .qmd files of these templates will also be stored on this repository, so you can use them as a basis for creating your own Quarto reports, documents, dashboards, or presentations.
 
 ## 4.1 Creating a first Quarto document
 We can not start creating a first Quarto document. As discussed before, the reason we suggest using Rstudio as a code editor, is that there is built-in support for making and editing Quarto documents. We can therefore start creating a document with a few easy steps.
@@ -134,5 +134,19 @@ These options are primarily used when cross-referencing to specific code blocks 
 #### 4.2.3.3 Other code block options
 We provided here an overview of commonly used code block options, but the list we provided is by far not exhaustive. Other options include commands to change figure formatting, change other behaviour in output (for example options for including/excluding messages in the output), reading in files in code chunks, using prompts, etc. We will not discuss all these options here, but you can find a detailed list of all possibilities [under this link](https://quarto.org/docs/reference/cells/cells-knitr.html).
 
+## 4.3 Changing the YAML header
+The YAML header can be used to change the global options for the formatting of the document, the output format, and the rendering options, as well as provide some information on the document. As you can see, when we in the previous examples we worked through, some of the options in the YAML header are created by default, when making the document, specifically, the title, author, standard editor mode (visual or source), and the output format (html in the example we worked through:
 
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_028_header.png]]
+
+Several others can, however, be defined to customize your output. These options can be divided in the following categories:
+
+Options for Quarto rendering process
+Options for adding elements to the document
+Options for changing text formatting
+Options for changing figure/table formatting
+
+We will discuss the most important options in the next sections. Keep in mind, that there may be additional options, in case you want to further customize your document. For a more exhaustive list, see [the following link](https://quarto.org/docs/reference/formats/opml.html). To get to know the settings, you can start working with the prepared [Quarto document here](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/R_version/Exercise03_Header/Exercise03.qmd).
+
+### 4.3.1 Quarto rendering options
 
