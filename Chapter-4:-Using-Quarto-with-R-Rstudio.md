@@ -141,6 +141,7 @@ The YAML header can be used to change the global options for the formatting of t
 
 Several others can, however, be defined to customize your output. These options can be divided in the following categories:
 
+* Options for document information
 * Options for Quarto rendering process
 * Options for adding elements to the document and language settings
 * Options for changing text formatting
@@ -149,28 +150,62 @@ Several others can, however, be defined to customize your output. These options 
 
 We will discuss the most important options in the next sections. Keep in mind, that there may be additional options, in case you want to further customize your document. For a more exhaustive list, see [the following link](https://quarto.org/docs/reference/formats/opml.html). To get to know the settings, you can start working with the prepared [Quarto document here](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/R_version/Exercise03_Header/Exercise03.qmd).
 
-### 4.3.1 Quarto rendering options
+### 4.3.1 Document information
+In the first category, we can define information on our document itself. Some of this information, is already asked when creating the document, namely the title and date. We can however change these options in our YAML header, and add some additional information, such as the date the document was created or modified, abstract information, and DOI information. 
 
-### 4.3.2 Adding elements to the document and language settings
+#### 4.3.1.1 General information
+When creating the document, you will typically need to fill out a name for the document, and (an) author names(s). If you then check your YAML header, you will notice these options are present as (for the presented example exercise):
 
-#### 4.3.2.1 Adding a table of contents
+* `name: "Exercise 3: YAML header"`
+* `author: "Felix Moerman`
+
+You can change these later, to alter the name and author(s) that appear in your report. For example, try changing the title in the document to "Exercise 3: YAML header - changed version", and the author to your own name.
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_032_title.png]]
+
+#### 4.3.1.2 Dates
+You can also provide information on the date(s) that you worked on the document. This can be especially useful if you will have different versions of the document over time, or in case you are collaborating on a report together with someone else, to make sure you can work on the latest version of the document. To add information for the dates, you have two options you can define.
+
+* date: This option is typically used to set the date on which you first created the document. Normally, you will leave this value unchanged afterwards. For example, we can add a starting date to our Quarto document, by adding `date: "08/20/2024"` to the YAML Header.
+* date-modified: This second options, is usually used to set when you have modified the current version of the document, to allow for easy tracking of the versions. For example exercises, we can add a modification date by assigning the current date to the date-modified option, for example: `date-modified: "08/22/2024"`
+
+Note that standard, Quarto may expect the format "mm/dd/yyyy", not "dd/mm/yyyy". Now that you have added both options, the header should look something like the following:
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_033_date.png]]
+
+#### 4.3.1.3 Abstract
+We can also use the YAML header to add an abstract to our document. This may be especially useful, when using Quarto to create a manuscript or a report format. To add and modify the abstract, you can add the following commands to the YAML header:
+* abstract: Here, you can write your abstract between quotation marks. For the exercise, you can either write your own abstract, or otherwise add the following example to the YAML header: `abstract: "This exercise guides the user through some of the more commonly used options for the YAML header of a Quarto file. The presented options are a non-exhaustive list of options, that may be useful to know, when creating your own Quarto reports/dashboard/presentations."`
+* abstract-title: With this command, you can change the title under which the abstract is displayed in your document. For example, we can change the title from "Abstract" to "Summary", by adding the command `abstract-title: "Summary"` to the YAML header.
+
+After adding these changes to the header, the rendered document should look somewhat like this:
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_034_abstract.png]]
+
+#### 4.3.1.4 DOI
+Finally, we can also use the YAML header to provide information on the DOI of our document. This can be very useful, either if the Quarto document itself is published under a DOI, or if it is, for example, a report associated with a publication that has a DOI.
+
+* doi: You can provide doi information, by adding the command `doi: xxxx `, where you should replace the "xxxx" with your DOI number.
+
+### 4.3.2 Quarto rendering options
+
+### 4.3.3 Adding elements to the document and language settings
+
+#### 4.3.3.1 Adding a table of contents
 Quarto can automatically generate a table of contents for our documents. This table of contents is based on the headings that you have defined in your documents. It is therefore strongly recommended to be consistent with your numbering and header levels, to make sure your table of contents corresponds with the used numbering/ordering if your texts, or even better, to number your sections automatically. To add a table of contents, you can add the command `toc: true` to the YAML header. It should now appear in your document, for example here on the right side of the html output file:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_029_toc.png]]
 
 Additionally, you can modify the table of contents, by defining to what level of depth (i.e. what level of the headers), the table of contents should be made. For example, adding the command `toc-depth: 3` to the YAML header, will limit the depth of the table of contents to header level 3. Aside from the depth of the table of contents, we can also change its title, using the toc-title command. We can, for example, change the title to "Contents" with the command `toc-title: Contents`:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_030_toc.png]]
 
-#### 4.3.2.2 Adding numbering of sections
+#### 4.3.3.2 Adding numbering of sections
 Standard, the sections (headers) of Quarto documents are not numbered. You can enable automatic numbering of sections in your document, by adding the `number-sections: true` command to the YAML header of your Quarto document. Note how, after setting the numbering to true, the sections are now numbered both in the headers themselves, and in the table of contents.
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_031_numbers.png]]
 
 If you further wish to customize the automatic numbering, you can adjust the starting number using the "offset" option. For example you can start numbering from 3, or from 2.2, you can add the command `number-offset: 2` or `number-offset: [2,1]` to your YAML header. Additionally, you can change the level of your headers as well, for example by changing the second level headers to a first level in the numbering, with the command `shift-heading-level-by: -1`.
 
-### 4.3.3 Text formatting options
+### 4.3.4 Text formatting options
 
-### 4.3.4 Figure and table formatting options
+### 4.3.5 Figure and table formatting options
 
-### 4.3.5 Global options for code blocks
+### 4.3.6 Global options for code blocks
 In a previous section of this chapter, we discussed how we can define options to 
 
 
