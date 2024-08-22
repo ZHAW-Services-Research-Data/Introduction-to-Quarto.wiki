@@ -177,7 +177,7 @@ We can also use the YAML header to add an abstract to our document. This may be 
 * abstract-title: With this command, you can change the title under which the abstract is displayed in your document. For example, we can change the title from "Abstract" to "Summary", by adding the command `abstract-title: "Summary"` to the YAML header.
 
 After adding these changes to the header, the rendered document should look somewhat like this:
-[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_034_abstract.png]]
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_034_asbtract.png]]
 
 #### 4.3.1.4 DOI
 Finally, we can also use the YAML header to provide information on the DOI of our document. This can be very useful, either if the Quarto document itself is published under a DOI, or if it is, for example, a report associated with a publication that has a DOI.
