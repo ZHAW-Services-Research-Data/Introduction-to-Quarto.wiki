@@ -201,6 +201,16 @@ Standard, the sections (headers) of Quarto documents are not numbered. You can e
 
 If you further wish to customize the automatic numbering, you can adjust the starting number using the "offset" option. For example you can start numbering from 3, or from 2.2, you can add the command `number-offset: 2` or `number-offset: [2,1]` to your YAML header. Additionally, you can change the level of your headers as well, for example by changing the second level headers to a first level in the numbering, with the command `shift-heading-level-by: -1`.
 
+#### 4.3.3.3 Managing citations and bibliography
+Especially when using Quarto to write documents such as reports, manuscripts, supplementary materials for papers, etc., it can be important to be able to included references and citations to other works. Luckily, it is also possible to manage citations and references using Quarto as well. To do so, you will need two things:
+
+1. A bibliography (either as file or included in the YAML header).
+1. A citation style file.
+
+Additionally, if you are using a citation style with a short format for the journals, you may need to include a file containing the abbreviations of the journal names, to be used when formatting your citations. Below, we'll explain how you can set the settings for citations and bibliographies in your Quarto documents.
+
+##### 4.3.3.3.1 Adding a bibliography file
+
 ### 4.3.4 Text formatting options
 
 ### 4.3.5 Figure and table formatting options
