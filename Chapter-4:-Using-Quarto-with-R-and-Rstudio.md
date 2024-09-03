@@ -182,26 +182,24 @@ After adding these changes to the header, the rendered document should look some
 #### 4.3.1.4 DOI
 Finally, we can also use the YAML header to provide information on the DOI of our document. This can be very useful, either if the Quarto document itself is published under a DOI, or if it is, for example, a report associated with a publication that has a DOI.
 
-* doi: You can provide doi information, by adding the command `doi: xxxx `, where you should replace the "xxxx" with your DOI number.
+* doi: You can provide doi information, by adding the command `doi: xxxx `, where you should replace the "xxxx" with your DOI number.ns
 
-### 4.3.2 Quarto rendering options
+### 4.3.2 Adding elements to the document and language settings
 
-### 4.3.3 Adding elements to the document and language settings
-
-#### 4.3.3.1 Adding a table of contents
+#### 4.3.2.1 Adding a table of contents
 Quarto can automatically generate a table of contents for our documents. This table of contents is based on the headings that you have defined in your documents. It is therefore strongly recommended to be consistent with your numbering and header levels, to make sure your table of contents corresponds with the used numbering/ordering if your texts, or even better, to number your sections automatically. To add a table of contents, you can add the command `toc: true` to the YAML header. It should now appear in your document, for example here on the right side of the html output file:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_029_toc.png]]
 
 Additionally, you can modify the table of contents, by defining to what level of depth (i.e. what level of the headers), the table of contents should be made. For example, adding the command `toc-depth: 3` to the YAML header, will limit the depth of the table of contents to header level 3. Aside from the depth of the table of contents, we can also change its title, using the toc-title command. We can, for example, change the title to "Contents" with the command `toc-title: Contents`:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_030_toc.png]]
 
-#### 4.3.3.2 Adding numbering of sections
+#### 4.3.2.2 Adding numbering of sections
 Standard, the sections (headers) of Quarto documents are not numbered. You can enable automatic numbering of sections in your document, by adding the `number-sections: true` command to the YAML header of your Quarto document. Note how, after setting the numbering to true, the sections are now numbered both in the headers themselves, and in the table of contents.
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_031_numbers.png]]
 
 If you further wish to customize the automatic numbering, you can adjust the starting number using the "offset" option. For example you can start numbering from 3, or from 2.2, you can add the command `number-offset: 2` or `number-offset: [2,1]` to your YAML header. Additionally, you can change the level of your headers as well, for example by changing the second level headers to a first level in the numbering, with the command `shift-heading-level-by: -1`.
 
-#### 4.3.3.3 Managing citations and bibliography
+#### 4.3.2.3 Managing citations and bibliography
 Especially when using Quarto to write documents such as reports, manuscripts, supplementary materials for papers, etc., it can be important to be able to included references and citations to other works. Luckily, it is also possible to manage citations and references using Quarto as well. To do so, you will need two things:
 
 1. A bibliography (either as file or included in the YAML header).
@@ -209,17 +207,17 @@ Especially when using Quarto to write documents such as reports, manuscripts, su
 
 Additionally, if you are using a citation style with a short format for the journals, you may need to include a file containing the abbreviations of the journal names, to be used when formatting your citations. Below, we'll explain how you can set the settings for citations and bibliographies in your Quarto documents.
 
-##### 4.3.3.3.1 Adding a bibliography file
+##### 4.3.2.3.1 Adding a bibliography file
 You can include your bibliography file either as a CSL file, or a bibtex file. Many citation management programs (e.g. zotero), will give you the option to export your collection of references in (one of) these formats, so feel free to export and use your own citation file. However, for the sake of this exercise, you can find an example bibtex file in the folder of exercise 3 [here](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/R_version/Exercise03_Header/example_bibtex.bib). You can link this bibliography file in your Quarto document, by adding the following code to your YAML header section: `bibliography: "example_bibtex.bib"`. Note that if you used your own bibliography file, you may need to change "example_bibtex.bib" to the path of your own bibtex/CSL file.
 
-##### 4.3.3.3.2 Adding a Citation Style File
+##### 4.3.2.3.2 Adding a Citation Style File
 By adding the bibliography, Quarto can find our references, but it still does not know how to format them correctly. To add this information, we should add a Citation Style (csl) file. Csl files are structured XML files, containing the information on how to format citations for a journal. To read more about the project on citation style files, you can visit the the [CSL project site](https://citationstyles.org/), or you can find a collection of prepared csl files for many journals on their [github page](https://github.com/citation-style-language/styles). For the sake of the exercise, we have already added a citation style file with the formatting for Nature in the exercise folder. To include the citation style file, you can add the following code to the YAML header: `csl: "nature.csl"`
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_035_csl.png]]
 
-##### 4.3.3.3.3 Adding a file with journal name abbreviations
+##### 4.3.2.3.3 Adding a file with journal name abbreviations
 Finally, if we are using a format where our journal names are abbreviated in the references, we need to provide Quarto with a 
 
-##### 4.3.3.3.4 Adding citations
+##### 4.3.2.3.4 Adding citations
 With these steps takes, we can finally start adding citations to our text. To add a reference to the text, you can add the code `[@reference_name]` to your text blocks, where the "reference_name" should be replaced with the name under which your reference is stored in the bibliography file. For example, I will add the code `[@wickham_ggplot2_2016]` to the text, to reference the ggplot2 package reference material in the text. After doing so, there will now appear an (for the html output) interactive reference (displayed as a subscript 1, given that we are using the nature formatting style), which, when hovered over, shows the reference to Wickhams work. 
 
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_036_citation.png]]
@@ -231,21 +229,45 @@ At this point, Quarto will automatically generate a reference list at the bottom
 Note also that this way of references with the "@" between the square brackets, is similar to how Quarto handles mentioning tables or figures. This is, because this notation is a specific case of the cross-referencing function in Quarto, that we will discuss in a next section.
 
 
-##### 4.3.3.3.5 Further modifying citation and reference formatting
+##### 4.3.2.3.5 Further modifying citation and reference formatting
 It is also possible to further change how citations will be displayed or behave in your documents. We will discuss a few of examples of these options below, but note that this list is not exhaustive. For a more extensive explanation on all the ways to modify citation behaviour, see [this list](https://quarto.org/docs/authoring/citations.html). The following examples can be added to the YAML header, to modify citation and reference behaviour:
 
 * citation-location: You can use this option, to change whether the citations should be displayed at the bottom of your document `citation-location: document`, or on the right margin of the page `citation-location: margin`.
 * citations-hover: With this option, you can enable (`citations-hover: true`) or disable (`citations-hover: false`) the option to have the full reference appear, if you hover over the citation. 
 * citation-abbreviations: If you want to use abbreviated journal names, you can link the location of a JSON file with the abbreviation information in the YAML header, using the citations-abbreviations option.
 
-### 4.3.4 Text formatting options
+### 4.3.3 Text and page formatting options
+In this section, we will discuss how to change the general page and text layout of the Quarto document.
 
-### 4.3.5 Figure and table formatting options
+#### 4.3.3.1 Changing page layout
+Although Quarto will automatically generate a good looking document, when using standard options, we may want to format the size and proportions of our output document. This pertains to the width of the main panel, and the margins (which can be sued for the sections, for references, etc). Customizing the format of your documents can be especially important, when we are preparing a presentation or report, where we want to ensure that the report is rightly proportioned and easy to read on specific screens or devices. Quarto offers some predefined formats, but it is also possible to fully customize the proportions used in the document.
 
-#### 4.3.5.x Adding cross-references to images/tables
+##### 4.3.3.1.1 Option 1: Changing the page layout to a predefined format.
+To change the page layout, we can use the page-layout option in the YAML header of the document. We can use either `page-layout: article` and `page-layout: full` to change the proportions of our document. The "article" option is made to optimize the size of the main panel for reading, whereas the "full" option more flexibly adapts to the width of the current window. Note that in the case of the example exercises, nothing dramatically will change, as our margins are relatively small (with only the right margin being used for the contents of the document.
+
+##### 4.3.3.1.1 Option 2: Manually defining the proportions of the document
+---
+format: 
+  html:
+    grid: 
+      sidebar-width: 350px
+      body-width: 800px
+      margin-width:	250px
+      gutter-width:	1.5em
+---
+
+#### 4.3.3.x Changing fonts
+
+#### 4.3.3.x Changing colors
+
+### 4.3.4 Figure and table formatting options
+
+#### 4.3.4.x Adding cross-references to images/tables
 We've seen in the previous section on citations, that we can use the code `[@reference]` to cite other works. As also briefly discussed in this section, this is a specific example of a cross-reference, but we can use the same code to refer to other elements, such as images or tables.
 
-### 4.3.6 Global options for code blocks
+### 4.3.5 Global options for code blocks
 In a previous section of this chapter, we discussed how we can define options to 
+
+### 4.3.6 Quarto rendering optio
 
 
