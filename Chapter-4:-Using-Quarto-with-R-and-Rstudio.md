@@ -228,6 +228,16 @@ At this point, Quarto will automatically generate a reference list at the bottom
 
  [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_037_references.png]]
 
+Note also that this way of references with the "@" between the square brackets, is similar to how Quarto handles mentioning tables or figures. This is, because this notation is a specific case of the cross-referencing function in Quarto, that we will discuss in a next section.
+
+
+##### 4.3.3.3.5 Further modifying citation and reference formatting
+It is also possible to further change how citations will be displayed or behave in your documents. We will discuss a few of examples of these options below, but note that this list is not exhaustive. For a more extensive explanation on all the ways to modify citation behaviour, see [this list](https://quarto.org/docs/authoring/citations.html). The following examples can be added to the YAML header, to modify citation and reference behaviour:
+
+citation-location: You can use this option, to change whether the citations should be displayed at the bottom of your document `citation-location: document`, or on the right margin of the page `citation-location: margin`.
+citations-hover: With this option, you can enable (`citations-hover: true`) or disable (`citations-hover: false`) the option to have the full reference appear, if you hover over the citation. 
+citation-abbreviations: If you want to use abbreviated journal names, you can link the location of a JSON file with the abbreviation information in the YAML header, using the citations-abbreviations option.
+
 
 ### 4.3.4 Text formatting options
 
