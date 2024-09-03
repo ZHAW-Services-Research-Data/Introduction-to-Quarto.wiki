@@ -246,7 +246,7 @@ Although Quarto will automatically generate a good looking document, when using 
 To change the page layout, we can use the page-layout option in the YAML header of the document. We can use either `page-layout: article` and `page-layout: full` to change the proportions of our document. The "article" option is made to optimize the size of the main panel for reading, whereas the "full" option more flexibly adapts to the width of the current window. Note that in the case of the example exercises, nothing dramatically will change, as our margins are relatively small (with only the right margin being used for the contents of the document.
 
 ##### 4.3.3.1.1 Option 2: Manually defining the proportions of the document
----
+```
 format: 
   html:
     grid: 
@@ -254,7 +254,7 @@ format:
       body-width: 800px
       margin-width:	250px
       gutter-width:	1.5em
----
+```
 
 #### 4.3.3.x Changing fonts
 
