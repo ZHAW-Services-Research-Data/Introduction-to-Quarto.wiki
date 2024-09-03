@@ -252,8 +252,8 @@ format:
     grid: 
       sidebar-width: 350px
       body-width: 800px
-      margin-width:	250px
-      gutter-width:	1.5em
+      margin-width: 250px
+      gutter-width: 1.5em
 ```
 
 #### 4.3.3.x Changing fonts
