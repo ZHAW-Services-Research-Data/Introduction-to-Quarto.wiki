@@ -210,6 +210,24 @@ Especially when using Quarto to write documents such as reports, manuscripts, su
 Additionally, if you are using a citation style with a short format for the journals, you may need to include a file containing the abbreviations of the journal names, to be used when formatting your citations. Below, we'll explain how you can set the settings for citations and bibliographies in your Quarto documents.
 
 ##### 4.3.3.3.1 Adding a bibliography file
+You can include your bibliography file either as a CSL file, or a bibtex file. Many citation management programs (e.g. zotero), will give you the option to export your collection of references in (one of) these formats, so feel free to export and use your own citation file. However, for the sake of this exercise, you can find an example bibtex file in the folder of exercise 3 [here](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/R_version/Exercise03_Header/example_bibtex.bib). You can link this bibliography file in your Quarto document, by adding the following code to your YAML header section: `bibliography: "example_bibtex.bib"`. Note that if you used your own bibliography file, you may need to change "example_bibtex.bib" to the path of your own bibtex/CSL file.
+
+##### 4.3.3.3.2 Adding a Citation Style File
+By adding the bibliography, Quarto can find our references, but it still does not know how to format them correctly. To add this information, we should add a Citation Style (csl) file. Csl files are structured XML files, containing the information on how to format citations for a journal. To read more about the project on citation style files, you can visit the the [CSL project site](https://citationstyles.org/), or you can find a collection of prepared csl files for many journals on their [github page](https://github.com/citation-style-language/styles). For the sake of the exercise, we have already added a citation style file with the formatting for Nature in the exercise folder. To include the citation style file, you can add the following code to the YAML header: `csl: "nature.csl"`
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_035_csl.png]]
+
+##### 4.3.3.3.3 Adding a file with journal name abbreviations
+Finally, if we are using a format where our journal names are abbreviated in the references, we need to provide Quarto with a 
+
+##### 4.3.3.3.4 Adding citations
+With these steps takes, we can finally start adding citations to our text. To add a reference to the text, you can add the code `[@reference_name]` to your text blocks, where the "reference_name" should be replaced with the name under which your reference is stored in the bibliography file. For example, I will add the code `[@wickham_ggplot2_2016]` to the text, to reference the ggplot2 package reference material in the text. After doing so, there will now appear an (for the html output) interactive reference (displayed as a subscript 1, given that we are using the nature formatting style), which, when hovered over, shows the reference to Wickhams work. 
+
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_036_citation.png]]
+
+At this point, Quarto will automatically generate a reference list at the bottom of the page, containing the works that have been referenced in the document.
+
+ [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_037_references.png]]
+
 
 ### 4.3.4 Text formatting options
 
