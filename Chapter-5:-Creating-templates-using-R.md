@@ -34,10 +34,10 @@ date-format: "DD-MM-YYYY"
   * We can also add numbers to our headers, by adding the `number-sections: true` code to our header.
   * For the other visual aspects, we need to specify the options under the format and html part of the header. Change the code `format: html` to
  
----
+```
 format:
   html:
----
+```
 
     * Now, you can add the other options indented four spaces under the html option.
     * We can change the fontcolor by specifying either a predefined color or by specifying a hex code. For example, we can change the text to Pantone with the code `fontcolor: "#29588C"`
@@ -47,21 +47,45 @@ format:
   * We can add a title block, by adding the code `title-block-banner:  "darkgrey"` to the header. In this example, we specified that we want the banner to have a dark grey colour, but you can change this to any colour you want.
   * We can add a bibliography to our report, by specifying the location of a bibliography (e.g. .bib file), and a csl file. For the example, we've used the same files as previously in the materials, but if you download the templates folder [here](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/R-templates), all files you need will already be present. If your template is stored in a downloaded version, you can add the bibliography, by adding the following code:
 
---- 
+```
 bibliography: "example_bibtex.bib"
 csl: "nature.csl"
----
+```
 
   * We can also add a table of contents, by setting the toc option to true. Additionally, we can specify that we want the table of contents on the left side of the screen, and we can specify a name for the table of contents. These options again need to be specified indented four spaces under the html option of the header. To do so, add the following code:
 
----
+```
     toc: true
     toc-location: left
     toc-title: "Table of Contents"
----
+```
 
 * Finally, we want to also add a logo of the ZHAW to the header of the report. This is a bit more complicated, but it can be done by creating a .css file, where some visual options for the header are defined, and where the location of the image is specified. We have pre-created such a file for you to use, and this file (as well as the logo image) should be present if you downloaded the folder from this repository. We can tell quarto to use this file, by specifying the location of the css file with the following code: `css: styles.css`.
 
 * Now, all elements of your header should be present, and it should look something like this (don't worry, if the exact order of all options is not entirely the same is in this example, as long as everything is present, and correctly indented.
+
+```
+title: "HTML Report Template"
+author: "Felix Moerman"
+date: last-modified
+date-format: "DD-MM-YYYY"
+title-block-banner:  "darkgrey"
+format: 
+  html:
+    toc: true
+    toc-location: left
+    toc-title: "Table of Contents"
+    smooth-scroll: true
+    fontcolor: "#29588C"
+    mainfont: Calibri
+    monofont: Calibri
+theme: cosmo
+editor: visual
+number-sections: true
+css: styles.css
+bibliography: "example_bibtex.bib"
+csl: "nature.csl"
+abstract: "This template is a quick start for making an HTML report. It includes some basic formatting and visual aspects, as well as an abstract, a table of contents, a bibliography, some graphs, and several code and text blocks. This template is meant as a starting point to either create your own report, or even better your own template, adapted to your needs and tastes, to use in the future."
+```
 
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Rtemplate_002.png]]
