@@ -97,7 +97,7 @@ Now that the base of the template is created, you can start adding content to it
   * Specify an author and a title
   * Select PowerPoint as the output option
   * Ensure the engine is set to Knitr
-[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Rtemplate_001.png]]
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Rtemplate_003.png]]
 * Save the file in a folder where you will store your templates. In this case, store it in the folder with the additional files you will need [(this folder)](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/R-templates)
 
 ### 5.2.2 Specifying the YAML header options
@@ -139,3 +139,156 @@ format:
 :::
 ```
 * We can add background images to our slides, by specifying the image location in our header, for example, the code `## Background images {background-image="images/ZHAW_Logo.png"}` will create a slide with the ZHAW logo (stored in the template folder), as a background.
+
+## 5.3 A template for shiny apps
+As a last example, we'll use Quarto to make a shiny-app.
+
+### 5.3.1 Creating your Quarto file
+* Click on new file, and select Quarto document
+* Select the Interactive option, and from there pick Shiny.
+* Add a title and author, and click on create to make your file
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Rtemplate_002.png]]
+
+### 5.3.2 Specifying the YAML header options
+* First, we will again add the other metadata to the YAML header.
+  * Specify the date as the current date, by adding the code `date: last-modified`. You can also specify the date format with `date-format: "DD-MM-YYYY"`
+  * Add an abstract to your header (remember, you can add an abstract with the option `abstract: "Abstract text comes here`
+* Next, we'll change some visual aspects of the shiny app
+  * We can add a banner to the title section, with the same code we used for the html report: `title-block-banner:  "darkgrey"`
+  * We can set a theme for the shiny app. For example, the code `theme: cosmo` will apply the Cosmo theme on the app. For more information on themes, see [this page](https://quarto.org/docs/output-formats/html-themes.html). For example, we can specify the Cosmo theme by adding `theme: cosmo` to the YAML header.
+* The remaining visual options we'll change, need to be changed in the format section of the header. Change the code `format: html` to
+```
+format: 
+  html:
+```
+  * Then, we can change the color of the text and the font, by specifying these options under the html: tag, indented by four spaces:
+```
+format: 
+  html:
+    fontcolor: "#29588C"
+    mainfont: Calibri
+    monofont: Calibri
+```
+  * Additionally, we can enable smooth scrolling, by adding the code `    smooth-scroll: true` under the html: option
+* Next, we'll add some elements to our shiny app
+  * We can add a bibliography by referencing the location of both a bibliography file (e.g. .bib file), and a citation style file. Not that if you downloaded the template folder, examples for both should be present. For these files in the example folder, you can enable the bibliography by adding the code `bibliography: "example_bibtex.bib"` and `csl: "nature.csl"` to the YAML header.
+  * We can add numbers to our sections, by adding the option `number-sections: true` to the YAML header.
+  * Finally, we can add a table of contents, by adding the following code, indented four spaces under the html: option:
+```
+    toc: true
+    toc-location: left
+    toc-title: "Table of Contents"
+```
+  * Note that we also format the table of contents, by specifying its location and the title for the table of contents.
+* Now, the header should be ready, and should look more or less like this:
+```
+title: "Shiny template"
+author: "Felix Moerman"
+format: 
+  html:
+    toc: true
+    toc-location: left
+    toc-title: "Table of Contents"
+    smooth-scroll: true
+    fontcolor: "#29588C"
+    mainfont: Calibri
+    monofont: Calibri
+server: shiny
+date: last-modified
+date-format: "DD-MM-YYYY"
+title-block-banner:  "darkgrey"
+theme: cosmo
+editor: visual
+number-sections: true
+bibliography: "example_bibtex.bib"
+csl: "nature.csl"
+abstract: "This template is a quick start for making a shiny app. It includes some basic formatting and visual aspects, as well as an abstract, a table of contents, a bibliography, some graphs, and several code and text blocks. This template is meant as a starting point to either create your own report, or even better your own template, adapted to your needs and tastes, to use in the future."
+```
+
+### 5.3.3 Adding content
+Content in shiny templates typically consists of three elements:
+1. Input elements, that are used to query the user for information
+1. Reactive data, that responds (for examples is filtered), based on these inputs, as well as the interactive plots
+1. Output elements, such as tables or graphs that we created as reactive elements
+
+Additionally, we can specify other aspects, such as creating other panels like a title panel, and creating sections in our report. We will in the next sections briefly discuss how to add these different elements, but we will not go into deep detail, on how the shiny package works in the background. Should you need more information on this topic, we refer you to the shiny reference page, [here](https://shiny.posit.co/getstarted.html)
+
+#### 5.3.3.1 Input elements
+* To add input elements, we can create a code block, where we need to specify the following information:
+1. The location (i.e. panel), where the input element should be displayed
+1. The input element details (type of input, associated variable and choices, etc)
+* For example, we can create a drop-down selection button in the side panel, with the following code:
+```
+#| panel: sidebar
+selectInput(
+  inputId="SEX",
+  label="SEX",
+  choices=c("All", "1", "2"),
+  selected = "All",
+  multiple = FALSE,
+  selectize = TRUE
+)
+```
+
+#### 5.3.3.2 Reactive data
+* To create reactive data, or other reactive elements, we can create a code block, where we again need to specify two things. 
+1. First, we need to indicate that this is a server element, meaning that it is something that needs to respond to the inputs in the background. 
+1. Then, we can add the code of our reactive element itself.
+* In the example below, you can see the code for a dataset, that filters based on the input users provide with the button we defined above:
+```
+#| context: server
+library(tidyverse)
+
+# Load the data
+students <- read.csv("https://dam-api.bfs.admin.ch/hub/api/dam/assets/31826380/master")
+
+#Summarize the data
+students_sum <- students %>%
+  group_by(PERIOD, UNI, SEX) %>%
+  summarise(TOTAL_STUDENTS = sum(VALUE)) %>%
+  mutate(SEX = as.factor(SEX))
+
+#Create the reactive data
+plotdata <- reactive({
+  if(input$SEX == "All") {
+    return(students_sum)
+  } else {
+    ret_dat <- filter(students_sum, SEX == input$SEX)
+    return(ret_dat)
+  }
+})
+```
+* Or as a second example, here is an example where a reactive figure is being created:
+```
+#| context: server
+library(tidyverse)
+output$studentPlot <- renderPlot({
+  ggplot(data = plotdata(), aes(x = PERIOD, y = TOTAL_STUDENTS, colour = as.character(UNI), shape = SEX, group=paste0(UNI, SEX))) + 
+  geom_point() + geom_line() + theme_minimal() + scale_colour_discrete() + 
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1), legend.position="None") +
+  labs(title = "Number of students in Swiss universities of applied sciences", x = "Year", y = "Number of students")
+})
+```
+
+#### 5.3.3.3 Output elements
+* Finally, for our output elements, we once again need to specify two things.
+1. The location where the output element should be displayed
+1. The output element (e.g. previously created table, graph, ...)
+* The code below shows an example of how to add the plot we created with the code above to the shiny app:
+```
+#| context: server
+#| panel: fill
+plotOutput('studentPlot')
+```
+
+#### 5.3.3.4 Other elements
+* Can create additional panels, if we want to, for example, add more interactive graphs, more sections, or more visual elements.
+* For example, we can create a title panel, where we display the ZHAW logo, with the following code:
+```
+#| titlepanel: true
+
+tags$img(src='images/ZHAW_Logo.png')
+})
+```
+
+## 5.4 This concludes the example templates provided with these materials. We again encourage you to create your own templates for your team/research group, as having a good template with all formatting and options predefined, can aid you in afterwards more easily making slides, reports, etc, in a reproducible and homogenized way. Should you have additional queries or support, you can contact ZHAW Services Researchdata via [this email address](mailto:researchdata@zhaw.ch)
