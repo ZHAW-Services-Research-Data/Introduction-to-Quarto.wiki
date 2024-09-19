@@ -54,8 +54,7 @@ csl: "nature.csl"
 ---
 * Finally, we want to also add a logo of the ZHAW to the header of the report. This is a bit more complicated, but it can be done by creating a .css file, where some visual options for the header are defined, and where the location of the image is specified. We have pre-created such a file for you to use, and this file (as well as the logo image) should be present if you downloaded the folder from this repository. We can tell quarto to use this file, by specifying the location of the css file with the following code: `css: styles.css`.
 
-Now, all elements of your header should be present, and it should look something like this (don't worry, if the exact order of all options is not entirely the same is in this example, as long as everything is present, and correctly indented.
-
+* Now, all elements of your header should be present, and it should look something like this (don't worry, if the exact order of all options is not entirely the same is in this example, as long as everything is present, and correctly indented.
 ---
 title: "HTML Report Template"
 author: "Felix Moerman"
