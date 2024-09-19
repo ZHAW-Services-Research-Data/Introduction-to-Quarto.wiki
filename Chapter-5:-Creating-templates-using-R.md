@@ -57,26 +57,24 @@ csl: "nature.csl"
 
 * Now, all elements of your header should be present, and it should look something like this (don't worry, if the exact order of all options is not entirely the same is in this example, as long as everything is present, and correctly indented.
 
-* ---
-title: "HTML Report Template"
-author: "Felix Moerman"
-date: last-modified
-date-format: "DD-MM-YYYY"
-title-block-banner:  "darkgrey"
-format: 
-  html:
-    toc: true
-    toc-location: left
-    toc-title: "Table of Contents"
-    smooth-scroll: true
-    fontcolor: "#29588C"
-    mainfont: Calibri
-    monofont: Calibri
-theme: cosmo
-editor: visual
-number-sections: true
-css: styles.css
-bibliography: "example_bibtex.bib"
-csl: "nature.csl"
-abstract: "This template is a quick start for making an HTML report. It includes some basic formatting and visual aspects, as well as an abstract, a table of contents, a bibliography, some graphs, and several code and text blocks. This template is meant as a starting point to either create your own report, or even better your own template, adapted to your needs and tastes, to use in the future."
----
+> title: "HTML Report Template"
+> author: "Felix Moerman"
+> date: last-modified
+> date-format: "DD-MM-YYYY"
+> title-block-banner:  "darkgrey"
+> format: 
+>   html:
+>     toc: true
+>     toc-location: left
+>     toc-title: "Table of Contents"
+>     smooth-scroll: true
+>     fontcolor: "#29588C"
+>     mainfont: Calibri
+>     monofont: Calibri
+> theme: cosmo
+> editor: visual
+> number-sections: true
+> css: styles.css
+> bibliography: "example_bibtex.bib"
+> csl: "nature.csl"
+> abstract: "This template is a quick start for making an HTML report. It includes some basic formatting and visual aspects, as well as an abstract, a table of contents, a bibliography, some graphs, and several code and text blocks. This template is meant as a starting point to either create your own report, or even better your own template, adapted to your needs and tastes, to use in the future."
