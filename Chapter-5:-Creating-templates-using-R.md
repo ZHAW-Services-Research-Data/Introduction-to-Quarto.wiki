@@ -39,7 +39,7 @@ format:
   html:
 ```
 
-    * Now, you can add the other options indented four spaces under the html option.
+* Now, you can add the other options indented four spaces under the html option.
     * We can change the fontcolor by specifying either a predefined color or by specifying a hex code. For example, we can change the text to Pantone with the code `fontcolor: "#29588C"`
     * We then can also change the font by specifying the mainfont and monofont options. Note that you can only use fonts, that are installed on your device. For example, we can add the `mainfont: Calibri` and `monofont: Calibri` code.
     * Then, we will also enable smooth scrolling, by adding the code `smooth-scroll: true`
@@ -87,5 +87,3 @@ bibliography: "example_bibtex.bib"
 csl: "nature.csl"
 abstract: "This template is a quick start for making an HTML report. It includes some basic formatting and visual aspects, as well as an abstract, a table of contents, a bibliography, some graphs, and several code and text blocks. This template is meant as a starting point to either create your own report, or even better your own template, adapted to your needs and tastes, to use in the future."
 ```
-
-[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Rtemplate_002.png]]
