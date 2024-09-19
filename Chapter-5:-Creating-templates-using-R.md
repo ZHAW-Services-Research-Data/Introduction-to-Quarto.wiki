@@ -87,3 +87,6 @@ bibliography: "example_bibtex.bib"
 csl: "nature.csl"
 abstract: "This template is a quick start for making an HTML report. It includes some basic formatting and visual aspects, as well as an abstract, a table of contents, a bibliography, some graphs, and several code and text blocks. This template is meant as a starting point to either create your own report, or even better your own template, adapted to your needs and tastes, to use in the future."
 ```
+
+### 5.1.3 Adding content to the report
+Now that the base of the template is created, you can start adding content to it, as described in the previous chapters. If you downloaded the example template from the repository, you'll note that there are already some examples in there, on reading in data, visualizing data and adding plots to the report. 
