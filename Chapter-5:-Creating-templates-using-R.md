@@ -17,7 +17,7 @@ Note that the materials covered in this chapter are identical to those in Chapte
   * Make sure knitr is selected as the Engine
   * Then click on Create to generate your Quarto file
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Rtemplate_001.png]]
-* Save the file in a folder where you will store your templates
+* Save the file in a folder where you will store your templates. In this case, store it in the folder with the additional files you will need [(this folder)](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/R-templates)
 
 ### 5.1.2  YAML header settings
 * First, we will add some more metadata to the YAML header:
@@ -89,4 +89,53 @@ abstract: "This template is a quick start for making an HTML report. It includes
 ```
 
 ### 5.1.3 Adding content to the report
-Now that the base of the template is created, you can start adding content to it, as described in the previous chapters. If you downloaded the example template from the repository, you'll note that there are already some examples in there, on reading in data, visualizing data and adding plots to the report. 
+Now that the base of the template is created, you can start adding content to it, as described in the previous chapters. If you downloaded the example template from the repository, you'll note that there are already some examples in there, on reading in data, visualizing data and adding plots to the report.
+
+## 5.2 A template for powerpoint presentations
+### 5.2.1 Creating your Quarto file
+* To create a Quarto file for making powerpoint presentations, go to new file, and select Quarto presentation.
+  * Specify an author and a title
+  * Select PowerPoint as the output option
+  * Ensure the engine is set to Knitr
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Rtemplate_001.png]]
+* Save the file in a folder where you will store your templates. In this case, store it in the folder with the additional files you will need [(this folder)](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/R-templates)
+
+### 5.2.2 Specifying the YAML header options
+* Although we can specify many options for the formatting manually, or using .css files, a major advantage of using Quarto here is that we can use existing presentations or template powerpoint files, to format our new presentation.
+  * This can be done by specifying a reference-doc file, to use as the formatting template. To do this, change the `format: pptx` code to:
+```
+format: 
+  pptx:
+    reference-doc: "example_ppt.pptx"
+```
+  * Note that you need to adapt the filename (example_ppt.pptx), if you used your own formatting template file.
+  * For this exercise, we provided an example file as the template, but we highly recommend that you get a file from your institute, with a template for the corporate design. This can ensure that your presentations automatically conform to your institutes style guide.
+* Next, we will again specify the date and add a bibliography to our file, by adding the following code to the YAML header:
+```
+date: last-modified
+date-format: "DD-MM-YYYY"
+bibliography: "example_bibtex.bib"
+csl: "nature.csl"
+```
+* With these simply steps, we have set the basic settings for creating a presentation.
+* Note however, that contrary to the html reports, you will need to manually save your output presentation, whenever you render your Quarto file.
+
+### 5.2.3 Adding content
+* With this example repository created, you can start adding content to your presentation. Adding content works very similar as in other types of reports, but there are a couple of differences you should be aware of.
+  * While using headers (using the hashtag, e.g. `##`) also creates new sections, in the powerpoint format, those new sections will represent new slides, with the name of the header being the title of your slide.
+  * Lists (non-numbered lists using for example `-  ` or numbered lists using `1. `), will be displayed as bullet points.
+    * You can globally define whether bullets should be incremental or not across slides, or also contain individual parts of the bullets to indicate whether this specific part of the bullets should be incremental or not. For more information, see [this link](https://quarto.org/docs/presentations/powerpoint.html#incremental-lists). For example, with the following code, we can make lists globally non-incremental, but make a specific list incremental:
+```
+title: "My Presentation"
+format:
+  pptx:
+    incremental: false
+## Slide 1
+::: {.incremental}
+
+1. Bullet 1
+1. Drink wine
+
+:::
+```
+* We can add background images to our slides, by specifying the image location in our header, for example, the code `## Background images {background-image="images/ZHAW_Logo.png"}` will create a slide with the ZHAW logo (stored in the template folder), as a background.
