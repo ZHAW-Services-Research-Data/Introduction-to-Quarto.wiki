@@ -22,10 +22,12 @@ Note that the materials covered in this chapter are identical to those in Chapte
 ### 5.1.2  YAML header settings
 * First, we will add some more metadata to the YAML header:
   * Add a date and a date format in the header. For the example, we can add the current date (automatically on saving the file, the current date is used and updated, in the DD-MM-YYYY format.
+
 ---
 date: last-modified
 date-format: "DD-MM-YYYY"
 ---
+
   * Add an abstract to you report, by adding the code `abstract: "Your abstract text comes here"`.
 * Next, we will change some of the visual aspects of the html report:
   * We can change the theme, by specifying one of the themes found on [this page](https://quarto.org/docs/output-formats/html-themes.html). For example, we can specify the Cosmo theme by adding `theme: cosmo` to the YAML header.
