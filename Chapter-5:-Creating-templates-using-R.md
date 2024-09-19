@@ -288,7 +288,6 @@ plotOutput('studentPlot')
 #| titlepanel: true
 
 tags$img(src='images/ZHAW_Logo.png')
-})
 ```
 
 ## 5.4 This concludes the example templates provided with these materials. We again encourage you to create your own templates for your team/research group, as having a good template with all formatting and options predefined, can aid you in afterwards more easily making slides, reports, etc, in a reproducible and homogenized way. Should you have additional queries or support, you can contact ZHAW Services Researchdata via [this email address](mailto:researchdata@zhaw.ch)
