@@ -68,7 +68,7 @@ csl: "nature.csl"
 
 * Now, all elements of your header should be present, and it should look something like this (don't worry, if the exact order of all options is not entirely the same is in this example, as long as everything is present, and correctly indented.
 
-```
+```{python}
 title: "HTML Report Template"
 author: "Felix Moerman"
 jupyter: python3
