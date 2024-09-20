@@ -287,7 +287,12 @@ format:
     fontcolor: "#006400"
 ```
 
-#### 4.3.3.3 Changing other colours and visual elements
+#### 4.3.3.3 Changing other visual elements and custom css themes
+Aside from these examples shown above, there are many more options we can change. We will not cover all in detail, but we will provide some examples of the elements you can change. For example, we can change the colours of specific types of texts (e.g. `$link-color`, change the background colour (`$body-bg`), change the size of specific headers (e.g. `$h3-font-size`), or change the header banner (`title-block-banner`).
+
+Additionally, you can create a custom .css formatting file, in which you specify as many visual aspects for your reports as you wish. You can then simply refer to this file, by adding the code `theme: custom.css` or `css: custom.css` to your YAML header, where custom.css is the location of your css file. For an extended reference for css formatting, see [this link](https://www.w3schools.com/css/css_syntax.ASP).
+
+For an extended list of all visual formatting, for the different output types of Quarto documents, see [the Quarto reference materials](https://quarto.org/docs/guide/).
 
 
 ### 4.3.4 Figure and table formatting options
