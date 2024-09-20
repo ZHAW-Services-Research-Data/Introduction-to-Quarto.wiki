@@ -1,4 +1,4 @@
-# Creating shiny templates
+# Creating Quarto templates with R code
 
 In this chapter, we'll go through three exercises to create Quarto templates using Python and Visual Studio Code. The templates are also stored in this Github repository, should you immediately want to start your own projects using a pre-made template. However, to get to know Quarto a bit better, it can be a useful exercise to go through the creation of the template, to understand what the code does. Additionally, we strongly recommend you to deviate from the instructions, or adapt the template, to make a version that covers your own needs. In the end, the best outcome of these exercises is that you end up with a template that is well suited for your own projects. During this chapter, we will discuss the creation of 3 templates:
 
