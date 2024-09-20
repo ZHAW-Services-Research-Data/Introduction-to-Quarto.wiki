@@ -134,7 +134,7 @@ format:
 ::: {.incremental}
 
 1. Bullet 1
-1. Drink wine
+1. Bullet 2
 
 :::
 ```
