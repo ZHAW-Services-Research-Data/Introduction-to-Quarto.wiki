@@ -89,7 +89,7 @@ In the strictest sense of the word, there are therefore no true text blocks: the
 
 ### 4.2.3 Setting code block options
 In some cases, we may want to modify the way our code blocks return output or behave. For example, take the case from above, where we loaded the Tidyverse package. If you would open the final html document, you would see that this code returns a bunch of information, such as some warnings and some information of potential conflicts:
-[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_019_Output.png]]
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_019_output.png]]
 
 This may be useful for you to know, but it is likely not informative to include in your report or presentation. You can change the behaviour of code chunks, by adding specific commands, starting with `#|`, at the top of the code chunk. These commands follow YAML syntax, justas the header of the Quarto file, and can be used to a number of effects, some of which we will discuss below. To work through the different options, we will use another exercise document. You can find the .qmd for the document under [this link](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/R_version/Exercise02_CodeOptions/Exercise_02.qmd):
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_020_example.png]]
