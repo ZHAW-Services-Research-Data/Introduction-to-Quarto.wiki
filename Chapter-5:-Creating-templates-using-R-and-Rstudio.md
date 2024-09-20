@@ -11,7 +11,7 @@ Note that the materials covered in this chapter are identical to those in Chapte
 ## 5.1 A template for HTML reports
 ### 5.1.1 Creating your Quarto file
 
-* Start by creating a new Quarto document in Rstudio, and select Quarto Document.
+* Start by creating a new file in Rstudio, and select Quarto Document.
   * Add a title and Author in the file creation
   * select HTML as the output option
   * Make sure knitr is selected as the Engine
