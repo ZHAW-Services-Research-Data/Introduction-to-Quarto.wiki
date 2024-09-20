@@ -43,6 +43,7 @@ Both methods have different advantages. Installing Quarto for your preferred dat
 `install.packagges("quarto")`
 * Afterwards, you can load the package using the code:
 `library(quarto)`
+* Note that for the templates, you may need to install some additional R packages, including Rshiny, and tidyverse.
 
 #### 2.2.1.2 Python
 * To install Quarto for Python, you need to use the appropriate code, depending on whether you used the stand-alone or Anaconda installer
@@ -52,6 +53,7 @@ Both methods have different advantages. Installing Quarto for your preferred dat
 `pip install quarto`
 * After the installation has been completed, you can load the package by open a python script, and using the code:
 `import quarto`
+* Note that for some of the templates in Chapter 6, you may need to install some additional Python packages, including pandas, seaborn, matplotlib, and shiny.
 
 ### 2.2.2 Installing Quarto CLI
 * To install the CLI, you can navigate to [this page](https://quarto.org/docs/get-started/), download the appropriate installer for your system, and run it. 
