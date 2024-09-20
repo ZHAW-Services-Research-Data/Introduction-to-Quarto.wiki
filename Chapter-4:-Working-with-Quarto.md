@@ -270,9 +270,25 @@ format:
       gutter-width: 1.5em
 ```
 
-#### 4.3.3.x Changing fonts
+#### 4.3.3.2 Changing fonts and text formatting
+We can customize our Quarto documents, by changing the fonts that our texts are rendered in. This includes not only the font type itself, but also the colour of the text, and font size. To change the font and text, we can specify the following commands, under the format options in the YAML header. Note that the exact location of the commands, may depend on the output format for your document (e.g. these commands need to be specified differently, if you render as a html with knitr, versus when you render as a pdf with latex). For example, in the code below, we show an example on how to format the font and text in a html report. The following options can be adjusted to change your font and text formatting:
 
-#### 4.3.3.x Changing colors
+* mainfont: with this option, we can change the main font in our document. For example: `mainfont: Calibri`
+* monofont: with this option, we can change the monospace font in our document. For example: `monofont: Roboto`
+* fontsize: We can change the size of the font used for our texts. For example: `fontsize: 16pt`
+* fontcolor: We can change the color of our texts, by specifying either a named color, or a hex code. For example: `fontcolor: "#006400"` can be used to colour the text dark green.
+
+```
+format: 
+  html:
+    mainfont: Calibri
+    monofont: Roboto
+    fontsize: 16pt
+    fontcolor: "#006400"
+```
+
+#### 4.3.3.3 Changing other colours and visual elements
+
 
 ### 4.3.4 Figure and table formatting options
 
