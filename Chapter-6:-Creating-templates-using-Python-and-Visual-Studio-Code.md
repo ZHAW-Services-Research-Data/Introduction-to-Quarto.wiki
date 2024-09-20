@@ -164,8 +164,8 @@ title: "Your title comes here"
 author: "Your name comes here"
 ```
   * select HTML as the output option, by adding the code `format: html` to the YAML header
-[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Pythontemplate_001.png]]
 * Save the file in a folder where you will store your templates. In this case, store it in the folder with the additional files you will need [(this folder)](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/Python-templates)
+
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Pythontemplate_001.png]]
 
 ### 6.3.2 Specifying the YAML header options
