@@ -1,22 +1,26 @@
 # Creating shiny templates
 
-In this chapter, we'll go through three exercises to create Quarto templates using R/Rstudio. The templates are also stored in this Github repository, should you immediately want to start your own projects using a pre-made template. However, to get to know Quarto a bit better, it can be a useful exercise to go through the creation of the template, to understand what the code does. Additionally, we strongly recommend you to deviate from the instructions, or adapt the template, to make a version that covers your own needs. In the end, the best outcome of these exercises is that you end up with a template that is well suited for your own projects. During this chapter, we will discuss the creation of 3 templates:
+In this chapter, we'll go through three exercises to create Quarto templates using Python and Visual Studio Code. The templates are also stored in this Github repository, should you immediately want to start your own projects using a pre-made template. However, to get to know Quarto a bit better, it can be a useful exercise to go through the creation of the template, to understand what the code does. Additionally, we strongly recommend you to deviate from the instructions, or adapt the template, to make a version that covers your own needs. In the end, the best outcome of these exercises is that you end up with a template that is well suited for your own projects. During this chapter, we will discuss the creation of 3 templates:
 
 * A template for an HTML report
 * A template for a powerpoint presentation
 * A template for a shiny app.
 
-Note that the materials covered in this chapter are identical to those in Chapter 7, with the only difference being, that the exercises there are based on Python, rather than R. We recommend starting by downloading [this folder](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/R-templates), which contains the pre-made templates, along with any files you would need (e.g. images, bibliography files, style files).
+Note that the materials covered in this chapter are identical to those in Chapter 5, with the only difference being, that the exercises there are based on R, rather than Python. We recommend starting by downloading [this folder](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/Python-templates), which contains the pre-made templates, along with any files you would need (e.g. images, bibliography files, style files).
 
 ## 6.1 A template for HTML reports
 ### 6.1.1 Creating your Quarto file
 
-* Start by creating a new Quarto document in Rstudio, and select Quarto Document.
-  * Add a title and Author in the file creation
-  * select HTML as the output option
-  * Make sure knitr is selected as the Engine
-  * Then click on Create to generate your Quarto file
-[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Rtemplate_001.png]]
+* Start by creating a new file in Visual Studio Code, and select Quarto Document.
+  * Note that, unlike for the R-version, where you can automatically select the renderer, here you will need to add it manually. To do so, add the code `jupyter: python3` to the YAML header.
+    * Here, you need to enter the version of Python you are using. In all likelihood, this will be python3, but in doubt, you can check the version by running the code `python --version` in your terminal or PowerShell
+  * Add a title and Author, by using the following code to the YAML header: 
+```
+title: "Your title comes here"
+author: "Your name comes here"
+```
+  * select HTML as the output option, by adding the code `format: html` to the YAML header
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Pythontemplate_001.png]]
 * Save the file in a folder where you will store your templates. In this case, store it in the folder with the additional files you will need [(this folder)](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/R-templates)
 
 ### 6.1.2  YAML header settings
@@ -45,7 +49,7 @@ format:
     * Then, we will also enable smooth scrolling, by adding the code `smooth-scroll: true`
 * Next, we can add some more elements to our report.
   * We can add a title block, by adding the code `title-block-banner:  "darkgrey"` to the header. In this example, we specified that we want the banner to have a dark grey colour, but you can change this to any colour you want.
-  * We can add a bibliography to our report, by specifying the location of a bibliography (e.g. .bib file), and a csl file. For the example, we've used the same files as previously in the materials, but if you download the templates folder [here](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/R-templates), all files you need will already be present. If your template is stored in a downloaded version, you can add the bibliography, by adding the following code:
+  * We can add a bibliography to our report, by specifying the location of a bibliography (e.g. .bib file), and a csl file. For the example, we've used the same files as previously in the materials, but if you download the templates folder [here](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/Python-templates), all files you need will already be present. If your template is stored in a downloaded version, you can add the bibliography, by adding the following code:
 
 ```
 bibliography: "example_bibtex.bib"
@@ -67,6 +71,7 @@ csl: "nature.csl"
 ```
 title: "HTML Report Template"
 author: "Felix Moerman"
+jupyter: python3
 date: last-modified
 date-format: "DD-MM-YYYY"
 title-block-banner:  "darkgrey"
