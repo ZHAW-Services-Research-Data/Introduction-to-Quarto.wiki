@@ -8,8 +8,8 @@ In this chapter, we'll go through three exercises to create Quarto templates usi
 
 Note that the materials covered in this chapter are identical to those in Chapter 7, with the only difference being, that the exercises there are based on Python, rather than R. We recommend starting by downloading [this folder](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/R-templates), which contains the pre-made templates, along with any files you would need (e.g. images, bibliography files, style files).
 
-## 5.1 A template for HTML reports
-### 5.1.1 Creating your Quarto file
+## 6.1 A template for HTML reports
+### 6.1.1 Creating your Quarto file
 
 * Start by creating a new Quarto document in Rstudio, and select Quarto Document.
   * Add a title and Author in the file creation
@@ -19,7 +19,7 @@ Note that the materials covered in this chapter are identical to those in Chapte
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Rtemplate_001.png]]
 * Save the file in a folder where you will store your templates. In this case, store it in the folder with the additional files you will need [(this folder)](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/R-templates)
 
-### 5.1.2  YAML header settings
+### 6.1.2  YAML header settings
 * First, we will add some more metadata to the YAML header:
   * Add a date and a date format in the header. For the example, we can add the current date (automatically on saving the file, the current date is used and updated, in the DD-MM-YYYY format.
 
@@ -88,11 +88,11 @@ csl: "nature.csl"
 abstract: "This template is a quick start for making an HTML report. It includes some basic formatting and visual aspects, as well as an abstract, a table of contents, a bibliography, some graphs, and several code and text blocks. This template is meant as a starting point to either create your own report, or even better your own template, adapted to your needs and tastes, to use in the future."
 ```
 
-### 5.1.3 Adding content to the report
+### 6.1.3 Adding content to the report
 Now that the base of the template is created, you can start adding content to it, as described in the previous chapters. If you downloaded the example template from the repository, you'll note that there are already some examples in there, on reading in data, visualizing data and adding plots to the report.
 
-## 5.2 A template for powerpoint presentations
-### 5.2.1 Creating your Quarto file
+## 6.2 A template for powerpoint presentations
+### 6.2.1 Creating your Quarto file
 * To create a Quarto file for making powerpoint presentations, go to new file, and select Quarto presentation.
   * Specify an author and a title
   * Select PowerPoint as the output option
@@ -100,7 +100,7 @@ Now that the base of the template is created, you can start adding content to it
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Rtemplate_003.png]]
 * Save the file in a folder where you will store your templates. In this case, store it in the folder with the additional files you will need [(this folder)](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/R-templates)
 
-### 5.2.2 Specifying the YAML header options
+### 6.2.2 Specifying the YAML header options
 * Although we can specify many options for the formatting manually, or using .css files, a major advantage of using Quarto here is that we can use existing presentations or template powerpoint files, to format our new presentation.
   * This can be done by specifying a reference-doc file, to use as the formatting template. To do this, change the `format: pptx` code to:
 ```
@@ -120,7 +120,7 @@ csl: "nature.csl"
 * With these simply steps, we have set the basic settings for creating a presentation.
 * Note however, that contrary to the html reports, you will need to manually save your output presentation, whenever you render your Quarto file.
 
-### 5.2.3 Adding content
+### 6.2.3 Adding content
 * With this example repository created, you can start adding content to your presentation. Adding content works very similar as in other types of reports, but there are a couple of differences you should be aware of.
   * While using headers (using the hashtag, e.g. `##`) also creates new sections, in the powerpoint format, those new sections will represent new slides, with the name of the header being the title of your slide.
   * Lists (non-numbered lists using for example `-  ` or numbered lists using `1. `), will be displayed as bullet points.
@@ -140,16 +140,16 @@ format:
 ```
 * We can add background images to our slides, by specifying the image location in our header, for example, the code `## Background images {background-image="images/ZHAW_Logo.png"}` will create a slide with the ZHAW logo (stored in the template folder), as a background.
 
-## 5.3 A template for shiny apps
+## 6.3 A template for shiny apps
 As a last example, we'll use Quarto to make a shiny-app.
 
-### 5.3.1 Creating your Quarto file
+### 6.3.1 Creating your Quarto file
 * Click on new file, and select Quarto document
 * Select the Interactive option, and from there pick Shiny.
 * Add a title and author, and click on create to make your file
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Rtemplate_002.png]]
 
-### 5.3.2 Specifying the YAML header options
+### 6.3.2 Specifying the YAML header options
 * First, we will again add the other metadata to the YAML header.
   * Specify the date as the current date, by adding the code `date: last-modified`. You can also specify the date format with `date-format: "DD-MM-YYYY"`
   * Add an abstract to your header (remember, you can add an abstract with the option `abstract: "Abstract text comes here`
@@ -205,7 +205,7 @@ csl: "nature.csl"
 abstract: "This template is a quick start for making a shiny app. It includes some basic formatting and visual aspects, as well as an abstract, a table of contents, a bibliography, some graphs, and several code and text blocks. This template is meant as a starting point to either create your own report, or even better your own template, adapted to your needs and tastes, to use in the future."
 ```
 
-### 5.3.3 Adding content
+### 6.3.3 Adding content
 Content in shiny templates typically consists of three elements:
 1. Input elements, that are used to query the user for information
 1. Reactive data, that responds (for examples is filtered), based on these inputs, as well as the interactive plots
@@ -213,7 +213,7 @@ Content in shiny templates typically consists of three elements:
 
 Additionally, we can specify other aspects, such as creating other panels like a title panel, and creating sections in our report. We will in the next sections briefly discuss how to add these different elements, but we will not go into deep detail, on how the shiny package works in the background. Should you need more information on this topic, we refer you to the shiny reference page, [here](https://shiny.posit.co/getstarted.html)
 
-#### 5.3.3.1 Input elements
+#### 6.3.3.1 Input elements
 * To add input elements, we can create a code block, where we need to specify the following information:
 1. The location (i.e. panel), where the input element should be displayed
 1. The input element details (type of input, associated variable and choices, etc)
@@ -230,7 +230,7 @@ selectInput(
 )
 ```
 
-#### 5.3.3.2 Reactive data
+#### 6.3.3.2 Reactive data
 * To create reactive data, or other reactive elements, we can create a code block, where we again need to specify two things. 
 1. First, we need to indicate that this is a server element, meaning that it is something that needs to respond to the inputs in the background. 
 1. Then, we can add the code of our reactive element itself.
@@ -270,7 +270,7 @@ output$studentPlot <- renderPlot({
 })
 ```
 
-#### 5.3.3.3 Output elements
+#### 6.3.3.3 Output elements
 * Finally, for our output elements, we once again need to specify two things.
 1. The location where the output element should be displayed
 1. The output element (e.g. previously created table, graph, ...)
@@ -281,7 +281,7 @@ output$studentPlot <- renderPlot({
 plotOutput('studentPlot')
 ```
 
-#### 5.3.3.4 Other elements
+#### 6.3.3.4 Other elements
 * Can create additional panels, if we want to, for example, add more interactive graphs, more sections, or more visual elements.
 * For example, we can create a title panel, where we display the ZHAW logo, with the following code:
 ```
@@ -290,5 +290,5 @@ plotOutput('studentPlot')
 tags$img(src='images/ZHAW_Logo.png')
 ```
 
-## 5.4 More templates
+## 6.4 More templates
 This concludes the example templates provided with these materials. We again encourage you to create your own templates for your team/research group, as having a good template with all formatting and options predefined, can aid you in afterwards more easily making slides, reports, etc, in a reproducible and homogenized way. Should you have additional queries or support with the creation of templates, you can contact ZHAW Services Researchdata via [this email address](mailto:researchdata@zhaw.ch)
