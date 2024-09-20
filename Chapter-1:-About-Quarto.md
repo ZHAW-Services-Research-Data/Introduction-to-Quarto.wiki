@@ -48,7 +48,3 @@ For your Quarto document to be converted into the final document, it goes throug
 1. This output from the interpreted code blocks is then passed on together with the text blocks, to create a traditional markdown (.md) document.
 1. Finally, this markdown document is passed on to Pandoc, a document conversion package, that can take the markdown code, and turn it into a number of different output types. Pandoc then converts the markdown file into an output format, conform to the format specified by the user in the original Quarto document, taking into account and formatting options that have been specified in the YAML header.
 1. Finally, the output document is returned and saved in the working folder. This can be, for example, an output html document, a word file, or a pdf file.
-
-
-
-## Table of contents
