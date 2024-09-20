@@ -117,7 +117,7 @@ To test this, we can add the command `#| output: false` to the start of the thir
 After doing so, the value of z (100) should still be printed, but only in this new fourth cell.
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_023_example.png]]
 
-Sometimes, however, we may only want to disable specific types of output from our cells. To give an example, let's remove the echo and output commands from our third cell, where we create and print the vale for z, and instead add thecode `library(tidyverse)` to this code chunk. As you can see, the cell now produces a warning, telling us that there ar esome potential conflicts between the tidyverse package and other R-packages:
+Sometimes, however, we may only want to disable specific types of output from our cells. To give an example, let's remove the echo and output commands from our third cell, where we create and print the vale for z, and instead add the code `library(tidyverse)` to this code chunk. As you can see, the cell now produces a warning, telling us that there are some potential conflicts between the tidyverse package and other R-packages:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_024_example.png]]
 
 If we include the `#| output: false` command, this warning dissapears, but so does our printed value, that we wanted to keep:
