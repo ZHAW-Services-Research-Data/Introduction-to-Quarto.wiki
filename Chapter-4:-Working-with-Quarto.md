@@ -1,15 +1,16 @@
-# Using Quarto with R/Rstudio
+# Working with Quarto
 
-In this chapter, we will introduce to you, how to make Quarto documents with R code/using Rstudio. Concerning the topics and examples, the contents of this chapter is identical to those of chapter 5. The only difference being, that chapter 4 focusses on the use of R/Rstudio, and chapter 5 on the use of Python/Jupyter.
+In this chapter, we will introduce to you, how to make Quarto documents with R code/using Rstudio or with Python using Visual Studio Code. For each programming language, we included also some guided examples/templates for Quarto documents (R: Chapter 5, Python: Chapter 6). Note that most of the images are taken from Rstudio, but they should be equivalent when working with Python in for example Visual Studio Code. Should there be important differences between the two environments, we have provided images both using R/Rstudio and Python/Visual Studio Code.
 
 Note that the instructions for installing the necessary packages are discussed in chapter 2, so we refer you to this chapter, if you haven't installed Quarto yet on your device.
 
 In this chapter, we will first cover how you can create Quarto documents, how you can customize the output and formatting, and how to add and customize text and code blocks in your document. This part is more theoretical, explaining how you can use and modify Quarto documents. Then, we will present a number of guided exercises to create template documents using Quarto. The idea of these exercises is to create the templates along with the instructions. However, the .qmd files of these templates will also be stored on this repository, so you can use them as a basis for creating your own Quarto reports, documents, dashboards, or presentations.
 
 ## 4.1 Creating a first Quarto document
-We can not start creating a first Quarto document. As discussed before, the reason we suggest using Rstudio as a code editor, is that there is built-in support for making and editing Quarto documents. We can therefore start creating a document with a few easy steps.
+We can not start creating a first Quarto document. As discussed before, the reason we suggest using Rstudio as a code editor, is that there is built-in support for making and editing Quarto documents. We can therefore start creating a document with a few easy steps. If you are using for example Visual Studio Code for Python, you may need install the extension for Quarto first, as described in Chapter 2.
 
 ### 4.1.1 Opening a new document
+#### 4.1.1.1 R/Rstudio
 * First, open Rstudio, and click on "File" --> "New file", and a list should appear. In this list, you can select either "Quarto document" or "Quarto presentation".
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_004_NewFile.png]]
 * By selecting "Quarto document", a new pop-up will be opened, where we can provide some information about our new Quarto document, such as the title and author, and define the settings for the output format, the document should have.
@@ -19,6 +20,15 @@ We can not start creating a first Quarto document. As discussed before, the reas
 * For now, you can give your document a title, add you name as the author, and select the html output.
 * Note that the window also asks us to provide the engine to create the document. As you are currently working in R, you should make sure that "Knitr" is selected. Normally, Rstudio will have already selected Knitr for you.
 * Then, press "Create", to make your file.
+
+#### 4.1.1.2 Python/Visual Studio Code
+* When working with Visual Studio Code, click on File --> New file --> Quarto Document
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Pythontemplate_001.png]]
+* Unlike in Rstudio, you will manually need to define the renderer for the document, and the output type. This can be done by adding the following code (showing an example for html ouput and rendering using a Python 3.X installation) to the YAML header of your Quarto document.
+```
+format: html
+jupyter: python3
+```
 
 ### 4.1.2 Layout of the editor and file
 * After clicking on "Create", Rstudio should have made your first document for you. It should look something like this:
