@@ -98,12 +98,17 @@ Now that the base of the template is created, you can start adding content to it
 
 ## 6.2 A template for powerpoint presentations
 ### 6.2.1 Creating your Quarto file
-* To create a Quarto file for making powerpoint presentations, go to new file, and select Quarto presentation.
-  * Specify an author and a title
-  * Select PowerPoint as the output option
-  * Ensure the engine is set to Knitr
-[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Rtemplate_003.png]]
-* Save the file in a folder where you will store your templates. In this case, store it in the folder with the additional files you will need [(this folder)](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/R-templates)
+* Start by creating a new file in Visual Studio Code, and select Quarto Document.
+  * Note that, unlike for the R-version, where you can automatically select the renderer, here you will need to add it manually. To do so, add the code `jupyter: python3` to the YAML header.
+    * Here, you need to enter the version of Python you are using. In all likelihood, this will be python3, but in doubt, you can check the version by running the code `python --version` in your terminal or PowerShell
+  * Add a title and Author, by using the following code to the YAML header: 
+```
+title: "Your title comes here"
+author: "Your name comes here"
+```
+  * select HTML as the output option, by adding the code `format: pptx` to the YAML header
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Pythontemplate_001.png]]
+* Save the file in a folder where you will store your templates. In this case, store it in the folder with the additional files you will need [(this folder)](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/Python-templates)
 
 ### 6.2.2 Specifying the YAML header options
 * Although we can specify many options for the formatting manually, or using .css files, a major advantage of using Quarto here is that we can use existing presentations or template powerpoint files, to format our new presentation.
@@ -139,7 +144,7 @@ format:
 ::: {.incremental}
 
 1. Bullet 1
-1. Drink wine
+1. Bullet 2
 
 :::
 ```
