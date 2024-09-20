@@ -54,6 +54,8 @@ Both methods have different advantages. Installing Quarto for your preferred dat
 * After the installation has been completed, you can load the package by open a python script, and using the code:
 `import quarto`
 * Note that for some of the templates in Chapter 6, you may need to install some additional Python packages, including pandas, seaborn, matplotlib, and shiny.
+* If you are working with Visual Studio Code, you will need to search for the Quarto extension (in the extensions tab on the left side of the screen), and install it as well:
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_038_VSC.png]]
 
 ### 2.2.2 Installing Quarto CLI
 * To install the CLI, you can navigate to [this page](https://quarto.org/docs/get-started/), download the appropriate installer for your system, and run it. 
