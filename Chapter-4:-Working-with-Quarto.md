@@ -31,10 +31,10 @@ jupyter: python3
 ```
 
 ### 4.1.2 Layout of the editor and file
-* After clicking on "Create", Rstudio should have made your first document for you. It should look something like this:
+* After clicking on "Create", Rstudio/Visual Studio Code should have made your first document for you. It should look something like this:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_006_NewDocument.png]]
 * Soon, you'll start editing it, but before that, let's quickly go over the different elements of the editor, and the file itself.
-* In the file, you can distinguis the three elements of Quarto files, that we talked about before:
+* In the file, you can distinguish the three elements of Quarto files, that we talked about before:
     * At the top, between the three dashes, we can see the YAML header, where the title, author, and settings are defined:
 &nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_007_Header.png]]
     * Below the header, in white, you'll see the text (Markdown) blocks:
