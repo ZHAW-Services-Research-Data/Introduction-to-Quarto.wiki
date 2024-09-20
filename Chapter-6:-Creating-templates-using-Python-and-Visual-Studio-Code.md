@@ -1,0 +1,294 @@
+# Creating shiny templates
+
+In this chapter, we'll go through three exercises to create Quarto templates using R/Rstudio. The templates are also stored in this Github repository, should you immediately want to start your own projects using a pre-made template. However, to get to know Quarto a bit better, it can be a useful exercise to go through the creation of the template, to understand what the code does. Additionally, we strongly recommend you to deviate from the instructions, or adapt the template, to make a version that covers your own needs. In the end, the best outcome of these exercises is that you end up with a template that is well suited for your own projects. During this chapter, we will discuss the creation of 3 templates:
+
+* A template for an HTML report
+* A template for a powerpoint presentation
+* A template for a shiny app.
+
+Note that the materials covered in this chapter are identical to those in Chapter 7, with the only difference being, that the exercises there are based on Python, rather than R. We recommend starting by downloading [this folder](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/R-templates), which contains the pre-made templates, along with any files you would need (e.g. images, bibliography files, style files).
+
+## 5.1 A template for HTML reports
+### 5.1.1 Creating your Quarto file
+
+* Start by creating a new Quarto document in Rstudio, and select Quarto Document.
+  * Add a title and Author in the file creation
+  * select HTML as the output option
+  * Make sure knitr is selected as the Engine
+  * Then click on Create to generate your Quarto file
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Rtemplate_001.png]]
+* Save the file in a folder where you will store your templates. In this case, store it in the folder with the additional files you will need [(this folder)](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/R-templates)
+
+### 5.1.2  YAML header settings
+* First, we will add some more metadata to the YAML header:
+  * Add a date and a date format in the header. For the example, we can add the current date (automatically on saving the file, the current date is used and updated, in the DD-MM-YYYY format.
+
+```
+date: last-modified
+date-format: "DD-MM-YYYY"
+```
+
+  * Add an abstract to you report, by adding the code `abstract: "Your abstract text comes here"`.
+* Next, we will change some of the visual aspects of the html report:
+  * We can change the theme, by specifying one of the themes found on [this page](https://quarto.org/docs/output-formats/html-themes.html). For example, we can specify the Cosmo theme by adding `theme: cosmo` to the YAML header.
+  * We can also add numbers to our headers, by adding the `number-sections: true` code to our header.
+  * For the other visual aspects, we need to specify the options under the format and html part of the header. Change the code `format: html` to
+ 
+```
+format:
+  html:
+```
+
+* Now, you can add the other options indented four spaces under the html option.
+    * We can change the fontcolor by specifying either a predefined color or by specifying a hex code. For example, we can change the text to Pantone with the code `fontcolor: "#29588C"`
+    * We then can also change the font by specifying the mainfont and monofont options. Note that you can only use fonts, that are installed on your device. For example, we can add the `mainfont: Calibri` and `monofont: Calibri` code.
+    * Then, we will also enable smooth scrolling, by adding the code `smooth-scroll: true`
+* Next, we can add some more elements to our report.
+  * We can add a title block, by adding the code `title-block-banner:  "darkgrey"` to the header. In this example, we specified that we want the banner to have a dark grey colour, but you can change this to any colour you want.
+  * We can add a bibliography to our report, by specifying the location of a bibliography (e.g. .bib file), and a csl file. For the example, we've used the same files as previously in the materials, but if you download the templates folder [here](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/R-templates), all files you need will already be present. If your template is stored in a downloaded version, you can add the bibliography, by adding the following code:
+
+```
+bibliography: "example_bibtex.bib"
+csl: "nature.csl"
+```
+
+  * We can also add a table of contents, by setting the toc option to true. Additionally, we can specify that we want the table of contents on the left side of the screen, and we can specify a name for the table of contents. These options again need to be specified indented four spaces under the html option of the header. To do so, add the following code:
+
+```
+    toc: true
+    toc-location: left
+    toc-title: "Table of Contents"
+```
+
+* Finally, we want to also add a logo of the ZHAW to the header of the report. This is a bit more complicated, but it can be done by creating a .css file, where some visual options for the header are defined, and where the location of the image is specified. We have pre-created such a file for you to use, and this file (as well as the logo image) should be present if you downloaded the folder from this repository. We can tell quarto to use this file, by specifying the location of the css file with the following code: `css: styles.css`.
+
+* Now, all elements of your header should be present, and it should look something like this (don't worry, if the exact order of all options is not entirely the same is in this example, as long as everything is present, and correctly indented.
+
+```
+title: "HTML Report Template"
+author: "Felix Moerman"
+date: last-modified
+date-format: "DD-MM-YYYY"
+title-block-banner:  "darkgrey"
+format: 
+  html:
+    toc: true
+    toc-location: left
+    toc-title: "Table of Contents"
+    smooth-scroll: true
+    fontcolor: "#29588C"
+    mainfont: Calibri
+    monofont: Calibri
+theme: cosmo
+editor: visual
+number-sections: true
+css: styles.css
+bibliography: "example_bibtex.bib"
+csl: "nature.csl"
+abstract: "This template is a quick start for making an HTML report. It includes some basic formatting and visual aspects, as well as an abstract, a table of contents, a bibliography, some graphs, and several code and text blocks. This template is meant as a starting point to either create your own report, or even better your own template, adapted to your needs and tastes, to use in the future."
+```
+
+### 5.1.3 Adding content to the report
+Now that the base of the template is created, you can start adding content to it, as described in the previous chapters. If you downloaded the example template from the repository, you'll note that there are already some examples in there, on reading in data, visualizing data and adding plots to the report.
+
+## 5.2 A template for powerpoint presentations
+### 5.2.1 Creating your Quarto file
+* To create a Quarto file for making powerpoint presentations, go to new file, and select Quarto presentation.
+  * Specify an author and a title
+  * Select PowerPoint as the output option
+  * Ensure the engine is set to Knitr
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Rtemplate_003.png]]
+* Save the file in a folder where you will store your templates. In this case, store it in the folder with the additional files you will need [(this folder)](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/R-templates)
+
+### 5.2.2 Specifying the YAML header options
+* Although we can specify many options for the formatting manually, or using .css files, a major advantage of using Quarto here is that we can use existing presentations or template powerpoint files, to format our new presentation.
+  * This can be done by specifying a reference-doc file, to use as the formatting template. To do this, change the `format: pptx` code to:
+```
+format: 
+  pptx:
+    reference-doc: "example_ppt.pptx"
+```
+  * Note that you need to adapt the filename (example_ppt.pptx), if you used your own formatting template file.
+  * For this exercise, we provided an example file as the template, but we highly recommend that you get a file from your institute, with a template for the corporate design. This can ensure that your presentations automatically conform to your institutes style guide.
+* Next, we will again specify the date and add a bibliography to our file, by adding the following code to the YAML header:
+```
+date: last-modified
+date-format: "DD-MM-YYYY"
+bibliography: "example_bibtex.bib"
+csl: "nature.csl"
+```
+* With these simply steps, we have set the basic settings for creating a presentation.
+* Note however, that contrary to the html reports, you will need to manually save your output presentation, whenever you render your Quarto file.
+
+### 5.2.3 Adding content
+* With this example repository created, you can start adding content to your presentation. Adding content works very similar as in other types of reports, but there are a couple of differences you should be aware of.
+  * While using headers (using the hashtag, e.g. `##`) also creates new sections, in the powerpoint format, those new sections will represent new slides, with the name of the header being the title of your slide.
+  * Lists (non-numbered lists using for example `-  ` or numbered lists using `1. `), will be displayed as bullet points.
+    * You can globally define whether bullets should be incremental or not across slides, or also contain individual parts of the bullets to indicate whether this specific part of the bullets should be incremental or not. For more information, see [this link](https://quarto.org/docs/presentations/powerpoint.html#incremental-lists). For example, with the following code, we can make lists globally non-incremental, but make a specific list incremental:
+```
+title: "My Presentation"
+format:
+  pptx:
+    incremental: false
+## Slide 1
+::: {.incremental}
+
+1. Bullet 1
+1. Drink wine
+
+:::
+```
+* We can add background images to our slides, by specifying the image location in our header, for example, the code `## Background images {background-image="images/ZHAW_Logo.png"}` will create a slide with the ZHAW logo (stored in the template folder), as a background.
+
+## 5.3 A template for shiny apps
+As a last example, we'll use Quarto to make a shiny-app.
+
+### 5.3.1 Creating your Quarto file
+* Click on new file, and select Quarto document
+* Select the Interactive option, and from there pick Shiny.
+* Add a title and author, and click on create to make your file
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Rtemplate_002.png]]
+
+### 5.3.2 Specifying the YAML header options
+* First, we will again add the other metadata to the YAML header.
+  * Specify the date as the current date, by adding the code `date: last-modified`. You can also specify the date format with `date-format: "DD-MM-YYYY"`
+  * Add an abstract to your header (remember, you can add an abstract with the option `abstract: "Abstract text comes here`
+* Next, we'll change some visual aspects of the shiny app
+  * We can add a banner to the title section, with the same code we used for the html report: `title-block-banner:  "darkgrey"`
+  * We can set a theme for the shiny app. For example, the code `theme: cosmo` will apply the Cosmo theme on the app. For more information on themes, see [this page](https://quarto.org/docs/output-formats/html-themes.html). For example, we can specify the Cosmo theme by adding `theme: cosmo` to the YAML header.
+* The remaining visual options we'll change, need to be changed in the format section of the header. Change the code `format: html` to
+```
+format: 
+  html:
+```
+  * Then, we can change the color of the text and the font, by specifying these options under the html: tag, indented by four spaces:
+```
+format: 
+  html:
+    fontcolor: "#29588C"
+    mainfont: Calibri
+    monofont: Calibri
+```
+  * Additionally, we can enable smooth scrolling, by adding the code `    smooth-scroll: true` under the html: option
+* Next, we'll add some elements to our shiny app
+  * We can add a bibliography by referencing the location of both a bibliography file (e.g. .bib file), and a citation style file. Not that if you downloaded the template folder, examples for both should be present. For these files in the example folder, you can enable the bibliography by adding the code `bibliography: "example_bibtex.bib"` and `csl: "nature.csl"` to the YAML header.
+  * We can add numbers to our sections, by adding the option `number-sections: true` to the YAML header.
+  * Finally, we can add a table of contents, by adding the following code, indented four spaces under the html: option:
+```
+    toc: true
+    toc-location: left
+    toc-title: "Table of Contents"
+```
+  * Note that we also format the table of contents, by specifying its location and the title for the table of contents.
+* Now, the header should be ready, and should look more or less like this:
+```
+title: "Shiny template"
+author: "Felix Moerman"
+format: 
+  html:
+    toc: true
+    toc-location: left
+    toc-title: "Table of Contents"
+    smooth-scroll: true
+    fontcolor: "#29588C"
+    mainfont: Calibri
+    monofont: Calibri
+server: shiny
+date: last-modified
+date-format: "DD-MM-YYYY"
+title-block-banner:  "darkgrey"
+theme: cosmo
+editor: visual
+number-sections: true
+bibliography: "example_bibtex.bib"
+csl: "nature.csl"
+abstract: "This template is a quick start for making a shiny app. It includes some basic formatting and visual aspects, as well as an abstract, a table of contents, a bibliography, some graphs, and several code and text blocks. This template is meant as a starting point to either create your own report, or even better your own template, adapted to your needs and tastes, to use in the future."
+```
+
+### 5.3.3 Adding content
+Content in shiny templates typically consists of three elements:
+1. Input elements, that are used to query the user for information
+1. Reactive data, that responds (for examples is filtered), based on these inputs, as well as the interactive plots
+1. Output elements, such as tables or graphs that we created as reactive elements
+
+Additionally, we can specify other aspects, such as creating other panels like a title panel, and creating sections in our report. We will in the next sections briefly discuss how to add these different elements, but we will not go into deep detail, on how the shiny package works in the background. Should you need more information on this topic, we refer you to the shiny reference page, [here](https://shiny.posit.co/getstarted.html)
+
+#### 5.3.3.1 Input elements
+* To add input elements, we can create a code block, where we need to specify the following information:
+1. The location (i.e. panel), where the input element should be displayed
+1. The input element details (type of input, associated variable and choices, etc)
+* For example, we can create a drop-down selection button in the side panel, with the following code:
+```
+#| panel: sidebar
+selectInput(
+  inputId="SEX",
+  label="SEX",
+  choices=c("All", "1", "2"),
+  selected = "All",
+  multiple = FALSE,
+  selectize = TRUE
+)
+```
+
+#### 5.3.3.2 Reactive data
+* To create reactive data, or other reactive elements, we can create a code block, where we again need to specify two things. 
+1. First, we need to indicate that this is a server element, meaning that it is something that needs to respond to the inputs in the background. 
+1. Then, we can add the code of our reactive element itself.
+* In the example below, you can see the code for a dataset, that filters based on the input users provide with the button we defined above:
+```
+#| context: server
+library(tidyverse)
+
+# Load the data
+students <- read.csv("https://dam-api.bfs.admin.ch/hub/api/dam/assets/31826380/master")
+
+#Summarize the data
+students_sum <- students %>%
+  group_by(PERIOD, UNI, SEX) %>%
+  summarise(TOTAL_STUDENTS = sum(VALUE)) %>%
+  mutate(SEX = as.factor(SEX))
+
+#Create the reactive data
+plotdata <- reactive({
+  if(input$SEX == "All") {
+    return(students_sum)
+  } else {
+    ret_dat <- filter(students_sum, SEX == input$SEX)
+    return(ret_dat)
+  }
+})
+```
+* Or as a second example, here is an example where a reactive figure is being created:
+```
+#| context: server
+library(tidyverse)
+output$studentPlot <- renderPlot({
+  ggplot(data = plotdata(), aes(x = PERIOD, y = TOTAL_STUDENTS, colour = as.character(UNI), shape = SEX, group=paste0(UNI, SEX))) + 
+  geom_point() + geom_line() + theme_minimal() + scale_colour_discrete() + 
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1), legend.position="None") +
+  labs(title = "Number of students in Swiss universities of applied sciences", x = "Year", y = "Number of students")
+})
+```
+
+#### 5.3.3.3 Output elements
+* Finally, for our output elements, we once again need to specify two things.
+1. The location where the output element should be displayed
+1. The output element (e.g. previously created table, graph, ...)
+* The code below shows an example of how to add the plot we created with the code above to the shiny app:
+```
+#| context: server
+#| panel: fill
+plotOutput('studentPlot')
+```
+
+#### 5.3.3.4 Other elements
+* Can create additional panels, if we want to, for example, add more interactive graphs, more sections, or more visual elements.
+* For example, we can create a title panel, where we display the ZHAW logo, with the following code:
+```
+#| titlepanel: true
+
+tags$img(src='images/ZHAW_Logo.png')
+```
+
+## 5.4 More templates
+This concludes the example templates provided with these materials. We again encourage you to create your own templates for your team/research group, as having a good template with all formatting and options predefined, can aid you in afterwards more easily making slides, reports, etc, in a reproducible and homogenized way. Should you have additional queries or support with the creation of templates, you can contact ZHAW Services Researchdata via [this email address](mailto:researchdata@zhaw.ch)
