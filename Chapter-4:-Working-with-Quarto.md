@@ -54,6 +54,8 @@ jupyter: python3
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_003_Process.png]]
 * In Rstudio, you can render the document, by clicking the "Render" button at the top of our document.
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_012_Render.png]]
+* In Visual Studio Code, you can do the same, by clicking the render button at the top right of your editor.
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_039_VSC_render.png]]
 * You can also check the box, that your file should be rendered each time you save your Quarto (.qmd) file.
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_013_RenderSave.png]]
 * After rendering your Quarto file, it will create the output document (alongside some other files, such as a folder with graphs, etc) in the folder where your Quarto file had been saved.
