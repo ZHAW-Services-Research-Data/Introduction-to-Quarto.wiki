@@ -21,7 +21,7 @@ author: "Your name comes here"
 ```
   * select HTML as the output option, by adding the code `format: html` to the YAML header
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Pythontemplate_001.png]]
-* Save the file in a folder where you will store your templates. In this case, store it in the folder with the additional files you will need [(this folder)](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/R-templates)
+* Save the file in a folder where you will store your templates. In this case, store it in the folder with the additional files you will need [(this folder)](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/Python-templates)
 
 ### 6.1.2  YAML header settings
 * First, we will add some more metadata to the YAML header:
@@ -68,7 +68,7 @@ csl: "nature.csl"
 
 * Now, all elements of your header should be present, and it should look something like this (don't worry, if the exact order of all options is not entirely the same is in this example, as long as everything is present, and correctly indented.
 
-```{python}
+```
 title: "HTML Report Template"
 author: "Felix Moerman"
 jupyter: python3
@@ -154,10 +154,19 @@ format:
 As a last example, we'll use Quarto to make a shiny-app.
 
 ### 6.3.1 Creating your Quarto file
-* Click on new file, and select Quarto document
-* Select the Interactive option, and from there pick Shiny.
-* Add a title and author, and click on create to make your file
-[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Rtemplate_002.png]]
+* Start by creating a new file in Visual Studio Code, and select Quarto Document.
+  * Note that, unlike for the R-version, where you can automatically select the renderer, here you will need to add it manually. To do so, add the code `jupyter: python3` to the YAML header.
+    * Here, you need to enter the version of Python you are using. In all likelihood, this will be python3, but in doubt, you can check the version by running the code `python --version` in your terminal or PowerShell
+  * Specify that the document is a shiny app, by adding the code `server: shiny` to the YAML header
+  * Add a title and Author, by using the following code to the YAML header: 
+```
+title: "Your title comes here"
+author: "Your name comes here"
+```
+  * select HTML as the output option, by adding the code `format: html` to the YAML header
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Pythontemplate_001.png]]
+* Save the file in a folder where you will store your templates. In this case, store it in the folder with the additional files you will need [(this folder)](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/Python-templates)
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Pythontemplate_001.png]]
 
 ### 6.3.2 Specifying the YAML header options
 * First, we will again add the other metadata to the YAML header.
@@ -194,6 +203,7 @@ format:
 ```
 title: "Shiny template"
 author: "Felix Moerman"
+jupyter: python3
 format: 
   html:
     toc: true
@@ -230,13 +240,11 @@ Additionally, we can specify other aspects, such as creating other panels like a
 * For example, we can create a drop-down selection button in the side panel, with the following code:
 ```
 #| panel: sidebar
-selectInput(
-  inputId="SEX",
-  label="SEX",
-  choices=c("All", "1", "2"),
-  selected = "All",
-  multiple = FALSE,
-  selectize = TRUE
+ui.input_selectize(
+  "SEX",
+  "SEX",
+  ["All", "1", "2"],
+  selected = "All"
 )
 ```
 
@@ -247,37 +255,62 @@ selectInput(
 * In the example below, you can see the code for a dataset, that filters based on the input users provide with the button we defined above:
 ```
 #| context: server
-library(tidyverse)
-
+# Load the necessary packages
+import pandas as pd
+import seaborn as sns
+import io
+import requests
+import matplotlib.pyplot as plt
+from shiny.express import input, render, ui
+from shiny import reactive
+#| context: server
 # Load the data
-students <- read.csv("https://dam-api.bfs.admin.ch/hub/api/dam/assets/31826380/master")
+url = "https://dam-api.bfs.admin.ch/hub/api/dam/assets/31826380/master"
+s = requests.get(url).content
+students = pd.read_csv(io.StringIO(s.decode('utf-8')))
 
-#Summarize the data
-students_sum <- students %>%
-  group_by(PERIOD, UNI, SEX) %>%
-  summarise(TOTAL_STUDENTS = sum(VALUE)) %>%
-  mutate(SEX = as.factor(SEX))
+# Summarize the data
+students_sum = (students.groupby(['PERIOD', 'UNI', 'SEX'], as_index=False)
+                .agg(TOTAL_STUDENTS=('VALUE', 'sum'))
+                .assign(SEX=lambda df: df['SEX'].astype('category')))
 
-#Create the reactive data
-plotdata <- reactive({
-  if(input$SEX == "All") {
-    return(students_sum)
-  } else {
-    ret_dat <- filter(students_sum, SEX == input$SEX)
-    return(ret_dat)
-  }
-})
+#Convert the variables to string type
+students_sum["UNI"] = students_sum["UNI"].astype(str)
+students_sum["SEX"] = students_sum["SEX"].astype(str)
 ```
 * Or as a second example, here is an example where a reactive figure is being created:
 ```
-#| context: server
-library(tidyverse)
-output$studentPlot <- renderPlot({
-  ggplot(data = plotdata(), aes(x = PERIOD, y = TOTAL_STUDENTS, colour = as.character(UNI), shape = SEX, group=paste0(UNI, SEX))) + 
-  geom_point() + geom_line() + theme_minimal() + scale_colour_discrete() + 
-  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1), legend.position="None") +
-  labs(title = "Number of students in Swiss universities of applied sciences", x = "Year", y = "Number of students")
-})
+def plot_func(inp_s):
+
+  if inp_s == "All":
+    plotdata = students_sum
+  else:
+    plotdata = students_sum[students_sum['SEX'] == inp_s]
+  # Create the plot
+  plt.figure(figsize=(10, 6))  # Adjust the figure size if necessary
+
+  # Plot with seaborn
+  sns.lineplot(data=plotdata, 
+              x='PERIOD', 
+              y='TOTAL_STUDENTS', 
+              hue='UNI', 
+              style='SEX', 
+              markers=True, 
+              dashes=False)
+
+  # Customize the plot using matplotlib
+  plt.title('Number of students in Swiss universities of applied sciences')
+  plt.xlabel('Year')
+  plt.ylabel('Number of students')
+
+  # Rotate x-axis labels
+  plt.xticks(rotation=90, ha='right')
+```
+
+```
+@render.plot
+def studentplot():
+  plot_func(input.SEX())
 ```
 
 #### 6.3.3.3 Output elements
@@ -296,8 +329,7 @@ plotOutput('studentPlot')
 * For example, we can create a title panel, where we display the ZHAW logo, with the following code:
 ```
 #| titlepanel: true
-
-tags$img(src='images/ZHAW_Logo.png')
+ui.img(src="ZHAW_Logo.png", width="200px", height="200px")
 ```
 
 ## 6.4 More templates
