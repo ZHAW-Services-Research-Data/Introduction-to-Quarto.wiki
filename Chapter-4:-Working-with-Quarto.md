@@ -297,12 +297,29 @@ For an extended list of all visual formatting, for the different output types of
 
 ### 4.3.4 Figure and table formatting options
 
-#### 4.3.4.x Adding cross-references to images/tables
+#### 4.3.4.1 Setting global image options
+Quarto allows us to define a set of options, that will influence the way that images are displayed in our reports. These settings are then applied to any ggplot figures (for R) or matplotlib figures (for Python), that we create in our document. Although we can also in each code cell (with some exceptions for the image dimension in Python) or for each graph/image can define these options, generally it can be very convenient, to predefine your image options. This both saves you time (that you would otherwise need to define these options for each image), and allows you to easily update and homogenize your formatting for images, by changing a single line in your document. The following options can be set for images in quarto:
+
+* fig-width: The width in which images should be displayed, for example, `fig-width: 350px` will set image width to 350 pixels.
+* fig-height: The height in which images should be displayed, for example, `fig-height: 4in` will set image height to 4 inches.
+* fig-format: The output/file format, in which images should be created, such as pdf, png, svg, etc. For example, `fig-format: svg` will ensure images are created as svg files.
+* fig-dpi: Determines the image resolution, expressed in dots per inch. For example `fig-dpi: 250` will set the resolution to 250 dots per inch.
+* fig-asp: The aspect ratio of the image. For example, `fig-asp: 1` will ensure images are square. Note that, when using this option, only one of the fig-width or fig-height options should be set, as the other one will be calculated. Say that we defined fig-width as 500 pixels, and fig-asp as 0.5, the height will be calculated as fig-width*fig-asp, which equals 500 pixels * 0.5 = 250 pixels. This aspect ratio option can only be used, when using knitr as a renderer (i.e., in most cases when working with R).
+
+#### 4.3.4.2 Table rendering
+Quarto has access to different methods/packages, that can be used to render tables. We can define in our YAML header, what the default method for rendering tables should be. This can be done, using the code `df-print: xxx`, where the xxx should be replaced by your preferred method. The following methods are available for rendering tables:
+
+1. `df-print: default`: Use the default S3 method for the data frame. 
+1. `df-print: kable`: Markdown table using the knitr::kable() function.
+1. `df-print: tibble`: Plain text table using the tibble package.
+1. `df-print: paged`: HTML table with paging for row and column overflow.
+
+#### 4.3.4.3 Adding cross-references to images/tables
 We've seen in the previous section on citations, that we can use the code `[@reference]` to cite other works. As also briefly discussed in this section, this is a specific example of a cross-reference, but we can use the same code to refer to other elements, such as images or tables.
 
 ### 4.3.5 Global options for code blocks
 In a previous section of this chapter, we discussed how we can define options to 
 
-### 4.3.6 Quarto rendering optio
+### 4.3.6 Quarto rendering options
 
 
