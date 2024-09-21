@@ -333,5 +333,17 @@ execute:
 Note that with this command, we changed the standard behaviour, but you can still override these options for individual code cells, by changing the options in the top of the code cells.
 
 ### 4.3.6 Quarto rendering options
+A final type of YAML-header options that we'll discuss is the options to change how your Quarto document is rendered. Some of these options you already briefly saw, when we discussed how to create a first Quarto document. When creating the documents using Rstudio, you had to select knitr as a rendered, whereas when creating a Quarto document for Python using Visual Studio Code, you were told to add the code `jupyter: python3`. These options are used during the rendering process, to inform Quarto how the code cells need to be interpreted. There are, however, some other options you may want to specify to change the rendering of your documents.
 
+#### 4.3.6.1: Output file settings
+If you want to automatically save your report, after rendering the document, you can specify in the YAML header, how/where it should be saved. This can be done by setting two options in the YAML header.
 
+* output-file: With this option, you can set the name of the file, for example: `output-file = example_report`.
+* output-ext: With this option, you can define the extension of the output document, for example `output-ext: html`
+
+#### 4.3.6.2: Input file settings
+* template: You can also define an input file, if you want to use a document as a template. This can be especially useful, if you are working on multiple reports, that you want to have the same formatting. In this case, you can make any changes to the formatting in your template file, and then simply for your other reports, read the template file as input. To use a template input, you can add the following code to your YAML-header: `template: template_file_location`, where template_file_location should be replaced with the path to your template file.
+* resource-path: Additionally, you can define a location where your resources (for example datafile, images, etc), are stored. This can be done by adding the code `resource-path: location_of_input_folder/` to your YAML header, where location_of_input_folder/ should be replaced with the path to your folder containing the input files.
+
+#### 4.3.6.3 Other options
+Additionally, you can change some more specific options, such as options on whether files from intermediate rendering steps (e.g. markdown files, latex files) should be kept, to change the behaviour of the ipython and plotly modules, etc. Unless you have some specific needs for these files or to change that behaviour, it is unlikely that you'll need to change these options. However, if you want or need to change more of these options, we refer you to the Quarto reference page [here](https://quarto.org/docs/reference/).
