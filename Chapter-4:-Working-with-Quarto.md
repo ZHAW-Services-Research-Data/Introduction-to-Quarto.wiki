@@ -143,9 +143,14 @@ The options of code blocks can also be used to change certain labels or names in
 * fig-cap: This second option can be used to create captions to figures that are being created in a code chunk. For example, we could use the code `#| fig-cap: Fig.1` to create a caption Fig.1 for our figure.
 * fig-alt: This third option can be used to create alternate texts for figures that are being created in a code chunk. For example, we could use the code `#| fig-alt: Histogram` to create an alternative text, describing the figure as a histogram.
 
-These options are primarily used when cross-referencing to specific code blocks or figures, in your document. You may, for example, want to call a specific figure in a later code block, or look for a specific value from a code block.
+These options are primarily used when cross-referencing to specific code blocks or figures, in your document. You may, for example, want to call a specific figure in a later code block, or look for a specific value from a code block (see the next section).
 
-#### 4.2.3.3 Other code block options
+
+#### 4.2.3.4 Adding cross-references to images/tables
+After we've for example added a caption to a figure, we can refer to it in our text. This can be done by using the code `[@reference]` to cite other elements, for example the figure caption. As you'll also see below, this is exactly the same formatting as is used for adding citations to a Quarto document. This is, because citations are simply a special case of a cross-reference.
+
+
+#### 4.2.3.5 Other code block options
 We provided here an overview of commonly used code block options, but the list we provided is by far not exhaustive. Other options include commands to change figure formatting, change other behaviour in output (for example options for including/excluding messages in the output), reading in files in code chunks, using prompts, etc. We will not discuss all these options here, but you can find a detailed list of all possibilities [under this link](https://quarto.org/docs/reference/cells/cells-knitr.html).
 
 ## 4.3 Changing the YAML header
@@ -313,9 +318,6 @@ Quarto has access to different methods/packages, that can be used to render tabl
 1. `df-print: kable`: Markdown table using the knitr::kable() function.
 1. `df-print: tibble`: Plain text table using the tibble package.
 1. `df-print: paged`: HTML table with paging for row and column overflow.
-
-#### 4.3.4.3 Adding cross-references to images/tables
-We've seen in the previous section on citations, that we can use the code `[@reference]` to cite other works. As also briefly discussed in this section, this is a specific example of a cross-reference, but we can use the same code to refer to other elements, such as images or tables.
 
 ### 4.3.5 Global options for code blocks
 In a previous section of this chapter, we discussed how we can define options to 
