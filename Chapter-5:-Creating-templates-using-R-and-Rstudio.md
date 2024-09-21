@@ -6,7 +6,7 @@ In this chapter, we'll go through three exercises to create Quarto templates usi
 * A template for a powerpoint presentation
 * A template for a shiny app.
 
-Note that the materials covered in this chapter are identical to those in Chapter 6, with the only difference being, that the exercises there are based on Python, rather than R. We recommend starting by downloading [this folder](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/R-templates), which contains the pre-made templates, along with any files you would need (e.g. images, bibliography files, style files).
+Note that the materials covered in this chapter are identical to those in Chapter 6, with the only difference being, that the exercises there are based on Python, rather than R. We recommend starting by downloading [this folder](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/R-templates), which contains the pre-made templates, along with any files you would need (e.g. images, bibliography files, style files). You can also use [this link](https://download-directory.github.io/?url=https%3A%2F%2Fgithub.com%2FZHAW-Services-Research-Data%2FIntroduction-to-Quarto%2Ftree%2Fmain%2FTemplates%2FR-templates), to immediately start a download of a zip file of the folder.
 
 ## 5.1 A template for HTML reports
 ### 5.1.1 Creating your Quarto file
