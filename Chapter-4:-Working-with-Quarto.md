@@ -320,7 +320,17 @@ Quarto has access to different methods/packages, that can be used to render tabl
 1. `df-print: paged`: HTML table with paging for row and column overflow.
 
 ### 4.3.5 Global options for code blocks
-In a previous section of this chapter, we discussed how we can define options to 
+In a previous section of this chapter, we discussed how we can define options to code blocks, to change the output for that code block. For example, we discussed how we can add something like `#| echo: false` to the top of the code block, to prevent the code from being printed in the report. We can, however, also change these options globally, to alter how code blocks standardly behave in our Quarto document. This can be done, by specifying these same options that we saw before (e.g. warning, error, output, echo), under an execute option in the YAML header of our quarto document. For example, say that we want to change our documents, so that  we suppress warnings and errors, prevent code from being included, but output to be printed, we can do that, by adding the following code to our YAML header:
+
+```
+execute:
+  warning: false
+  error: false
+  echo: false
+  output: true
+```
+
+Note that with this command, we changed the standard behaviour, but you can still override these options for individual code cells, by changing the options in the top of the code cells.
 
 ### 4.3.6 Quarto rendering options
 
