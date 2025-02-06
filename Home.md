@@ -1,4 +1,4 @@
-Welcome to our introduction materials for working with Quarto. We've made these materials so then can be used as self-learn materials, but should you wish to arrange a guided introduction, you can contact ZHAW Services Researchdata via [this email](mailto:researchdata@zhaw.ch). (note: this section may be changed after the discussion on the potential organization of the course).
+Welcome to our introduction materials for working with Quarto. We've made these materials so then can be used as self-learn materials, but should you wish to arrange a guided introduction, you can contact ZHAW Services Researchdata via [this email-address](mailto:researchdata@zhaw.ch). (note: this section may be changed after the discussion on the potential organization of the course).
 
 The different chapters are structured as follows:
 
