@@ -17,7 +17,7 @@ Before getting into specific examples, here are a list of best practices, to kee
 
 ### 3.2.1 Headings
 
-Headings in Markdown can be created using the hash (#) symbol. This allows you to create different levels of heading, ranging from 1 (highest level heading) to 6 (lowest level heading), depending on the number of hash symbols that are placed subsequently. Note that to make clear, that the hash symbol(s) represent a heading command, you need to include a whitespace at the end of the sequence of has symbols. For example, the following code can be used to create the six levels of headings.
+Headings in Markdown can be created using the hash (#) symbol. This allows you to create different levels of heading, ranging from 1 (highest level heading) to 6 (lowest level heading), depending on the number of hash symbols that are placed sequentially. Note that to make clear, that the hash symbol(s) represent a heading command, you need to include a whitespace at the end of the sequence of has symbols. For example, the following code can be used to create the six levels of headings.
 
 * `# Heading level 1`
 * `## Heading level 2`
@@ -38,7 +38,7 @@ If your paragraph contains line breaks, you can create those either by using a d
 
 This is the first sentence of the paragraph.<br> And this is the second sentence of the same paragraph.
 
-In the markdown code, this is written as `This is the first sentence of the paragraph.<br> And this is the second sentence of the same paragraph.`
+Note that in this case, the sentences are closer together compared to the previous case, as they both belong to the same paragraph. In the markdown code, this is written as `This is the first sentence of the paragraph.<br> And this is the second sentence of the same paragraph.`
 
 ## 3.3 Creating emphasis
 
@@ -75,16 +75,16 @@ is rendered as:
 
 <u>This text would me made underlined using html syntax.</u>
 
-## 3.4 Quote blocks and code blocks
+## 3.4 Block quotes and code blocks
 
 When creating your Quarto documents, you may want to include text quotes in your text blocks. Markdown has syntax to create both block quotes, and code snippets, and code blocks that you can use.
 
-### 3.4.1 Quote blocks
-Quote blocks are created using the "larger than" (>) symbol, at the start of the line, followed by a whitespace. For example, the code `> This is a block quote.`, can be used, to render the following text, enclosed in a block quote:
+### 3.4.1 Block quotes
+Block quotes are created using the "larger than" (>) symbol, at the start of the line, followed by a whitespace. For example, the code `> This is a block quote.`, can be used, to render the following text, enclosed in a block quote:
 
 > This is a block quote.
 
-Note that you can also use this approach to create a multi-line blockquote, simply by writing several subsequent lines starting with the ">" symbol:
+Note that you can also use this approach to create a multi-line block quote, simply by writing several subsequent lines starting with the ">" symbol:
 
 > This is the first line of the block quote.
 > And this is the second line
@@ -136,10 +136,10 @@ Adding an empty line or linebreak, will end the list, or using a different symbo
 \- Third list element <br>
 
 will be interpreted as three lists, each containing a single element:
-* First list element
+* First list with one element
 
-* Second list element
-- Third list element
+* Second list with one element
+- Third list with one element
 
 Note how the space between the different lines is larger than in for the first example.
 
