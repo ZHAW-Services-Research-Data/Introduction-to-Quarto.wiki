@@ -2,7 +2,7 @@
 Before you can start using Quarto, you will need to install it on your system. In this chapter, we'll describe what you will need to do to prepare your system for using Quarto.
 
 ## 2.1. Installation of dependencies
-If you wish to use Quarto in combination of either R or Python, you first need to verify that the programming language and an editor are installed. For R, we recommend the installation of Rstudio, and for Python an editor such as Visual Studio Code and/or Jupyter, as these editors have built-in support for Quarto file editing.
+If you wish to use Quarto in combination of either R or Python, you first need to verify that the programming language and a code editor are installed. For R, we recommend the installation of Rstudio, and for Python an editor such as Visual Studio Code and/or Jupyter, as these editors have built-in support for Quarto file editing.
 
 ### 2.1.1 Installing R/Rstudio
 #### 2.1.1.1 ZHAW Devices
@@ -31,10 +31,10 @@ If you wish to use Quarto in combination of either R or Python, you first need t
 ## 2.2 Installing Quarto
 There are two approaches that you can use for installing Quarto:
 
-1. Installing the CLI (command line) interface: this option will allow you to use Quarto from the command line (PowerShell for Windows; terminal for Linux/Mac).
+1. Installing the CLI (command line interface): this option will allow you to use Quarto from the command line (PowerShell for Windows; terminal for Linux/Mac).
 1. Installing the package for your preferred statistical/data analysis software: this option allows you to use Quarto directly using your preferred statistical/data analysis software. 
 
-Both methods have different advantages. Installing Quarto for your preferred data analysis language (R, Python) will allow you to start working immediately with Quarto for that programming language, but it will not be available for other languages. Nonetheless, we generally recommend this approach, as it will be the most straightforward method to start using Quarto for you work. Both installation processes are described below.
+Both methods have different advantages. Installing Quarto for your preferred data analysis language (R, Python) will allow you to start working immediately with Quarto for that programming language, but it may not be available for other programming languages. Nonetheless, we generally recommend this approach, as it will be the most straightforward method to start using Quarto for you work. Installing the Quarto command line interface will make it generally available on your system, but you may still need to install or configure specific packages for your preferred programming language. Both installation processes are described below.
 
 ### 2.2.1 Installing Quarto for your preferred programming language
 
@@ -43,7 +43,7 @@ Both methods have different advantages. Installing Quarto for your preferred dat
 `install.packagges("quarto")`
 * Afterwards, you can load the package using the code:
 `library(quarto)`
-* Note that for the templates, you may need to install some additional R packages, including Rshiny, and tidyverse.
+* Note that for the templates we included in these materials, you may need to install some additional R packages, including Rshiny, and tidyverse.
 
 #### 2.2.1.2 Python
 * To install Quarto for Python, you need to use the appropriate code, depending on whether you used the stand-alone or Anaconda installer
