@@ -23,7 +23,7 @@ In these training materials, we'll give you an introduction to Quarto as a tool 
 Before we start getting into learning about markdown, and how to create Quarto files, it can help to understand how a Quarto file is structured, and how it is in the background processed, to create your reports and documents. 
 
 ### 1.4.1 Quarto file structure
-All Quarto files are essentially constructed from three elements:
+All Quarto files essentially contain three elements:
 1. The YAML header
 1. Code blocks (R, Python)
 1. Text blocks (markdown)
@@ -31,7 +31,7 @@ All Quarto files are essentially constructed from three elements:
 We will discuss in detail how to use these different elements in the later chapters of these materials. It is, however, important to understand in advance how Quarto files are constructed from these elements.
 
 #### 1.4.1.1 The YAML header
-In the YAML header, the general options are defined for the Quarto document. This includes, for example, the title and authors of the document, as well as formatting and rendering settings, such as the fontsize, colour themes, preferred output document type (e.g. html or word file). Each Quarto document should start with this YAML header at the top of the document. The YAML header can be pretty simple, as most of the settings are optional, but to really make the document your own, you may want to adjust some of the options here.
+In the YAML header, the general options are defined for the Quarto document. This includes, for example, the title and authors of the document, as well as formatting and rendering settings, such as the font size, colour themes, preferred output document type (e.g. html or word file). Each Quarto document should start with this YAML header at the top of the document. The YAML header can be pretty simple, as most of the settings are optional, but to really make the document your own, you may want to adjust some of the options here.
 
 #### 1.4.1.2 Code blocks
 The code blocks contain any programming code, of the language you are working with (R, Python). These code blocks can be used to read in and process data, perform statistical analyses, create and display graphs, etc. You can add any number of code blocks to a single Quarto file. Usually, you will want to alternate between code blocks and text blocks, so you can use the code blocks to perform your analyses and create output figures, and use the interspersing text blocks to explain your steps, and create context for the code, so the readers can understand what you are doing.
@@ -40,12 +40,12 @@ The code blocks contain any programming code, of the language you are working wi
 In the text blocks, you can add the formatted markdown text. Just as for the code blocks, you can have any number of text blocks in your Quarto document.
 
 ### 1.4.2 How are Quarto files processed
-For your Quarto document to be converted into the final document, it goes through a number of processing steps. You can see an overview of this process below, but we'll explain the different steps in more detail as well.
+For your Quarto file to be converted into the final document, it goes through a number of processing steps. You can see an overview of this process below, but we'll explain the different steps in more detail as well.
 
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_003_Process.png]]
 
 1. First, the user creates a Quarto (.qmd) file, that contains the general formatting options (YAML header), as well as any code blocks, and text blocks that you wish to include.
 1. Next, all of the code blocks are processed by the interpreter that is specific for the programming language you are using. In case of Python, this is the Jupyter interpreter, and in case of R, this is the knitr package. During this step, all code is processed, interpreted, and output (such as tables, graphs, text versions of code output) are generated.
-1. This output from the interpreted code blocks is then passed on together with the text blocks, to create a traditional markdown (.md) document.
-1. Finally, this markdown document is passed on to Pandoc, a document conversion package, that can take the markdown code, and turn it into a number of different output types. Pandoc then converts the markdown file into an output format, conform to the format specified by the user in the original Quarto document, taking into account and formatting options that have been specified in the YAML header.
-1. Finally, the output document is returned and saved in the working folder. This can be, for example, an output html document, a word file, or a pdf file.
+1. This output from the interpreted code blocks is then passed on together with the text blocks, to create a markdown (.md) document.
+1. Finally, this markdown document is passed on to Pandoc, a document conversion package that can take the markdown code, and turn it into a number of different output types. Pandoc then converts the markdown file into the output format specified by the user in the original Quarto document, taking into account and formatting options that have been specified in the YAML header.
+1. The output document is returned and saved in the working folder. This can be, for example, an output html document, a word file, or a pdf file.
