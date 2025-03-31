@@ -42,11 +42,14 @@ jupyter: python3
     * Finally, in grey, you'll see the code blocks:
 &nbsp;&nbsp;&nbsp;&nbsp;[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_009_CodeBlock.png]]
         * Note that you can run each code block, by pressing the green arrow in the upper right corner.
-* When creating new documents, Quarto documents are typically opened in the "Visual mode", which shows (approximately), what the output document looks like. While working, it may however be useful to switch to the "Source mode", where you can see the raw Quarto file. To switch between the two modes, you can use the buttons in the upper left corner of the editor:
+* When creating new documents, Quarto documents are typically opened in the "Visual mode" in Rstudio, which shows (approximately), what the output document looks like. While working, it may however be useful to switch to the "Source mode", where you can see the raw Quarto file. To switch between the two modes, you can use the buttons in the upper left corner of the editor:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_010_ModeSwitch.png]]
 * This is an example, of what the document looks like, when switching to the "Source mode":
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_011_SourceMode.png]]
 * Working in source mode can give some more flexibility and options for editing the code. However, it is perfectly possible to work in either mode, and in the end, it's a matter of preference which mode you choose to work in.
+* When using Visual Studio Code, documents are standard opened in source mode, but you can switch to visual mode, by right clicking in the document, and selecting "Edit in Visual Mode".. Note that this requires the Quarto extension to be installed.
+[[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_038_VisualMode.png]]
+
 
 ### 4.1.3 Rendering Quarto documents
 * After creating documents, they are stored as Quarto files, and can show the approximate view of the report in the visual mode. However, the final document (be it word, pdf, or html), will only be created once you render the document.
