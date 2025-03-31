@@ -261,15 +261,22 @@ It is also possible to further change how citations will be displayed or behave 
 * citation-abbreviations: If you want to use abbreviated journal names, you can link the location of a JSON file with the abbreviation information in the YAML header, using the citations-abbreviations option.
 
 ### 4.3.3 Text and page formatting options
-In this section, we will discuss how to change the general page and text layout of the Quarto document.
+* In this section, we will discuss how to change the general page and text layout of the Quarto document.
 
 #### 4.3.3.1 Changing page layout
-Although Quarto will automatically generate a good looking document, when using standard options, we may want to format the size and proportions of our output document. This pertains to the width of the main panel, and the margins (which can be sued for the sections, for references, etc). Customizing the format of your documents can be especially important, when we are preparing a presentation or report, where we want to ensure that the report is rightly proportioned and easy to read on specific screens or devices. Quarto offers some predefined formats, but it is also possible to fully customize the proportions used in the document.
+* Although Quarto will automatically generate a good looking document, when using standard options, we may want to format the size and proportions of our output document. This pertains to the width of the main panel, and the margins (which can be sued for the sections, for references, etc). Customizing the format of your documents can be especially important, when preparing a presentation or report, where we want to ensure that the report is rightly proportioned and easy to read on specific screens or devices. Quarto offers some predefined formats, but it is also possible to fully customize the proportions used in the document.
 
 ##### 4.3.3.1.1 Option 1: Changing the page layout to a predefined format.
-To change the page layout, we can use the page-layout option in the YAML header of the document. We can use either `page-layout: article` and `page-layout: full` to change the proportions of our document. The "article" option is made to optimize the size of the main panel for reading, whereas the "full" option more flexibly adapts to the width of the current window. Note that in the case of the example exercises, nothing dramatically will change, as our margins are relatively small (with only the right margin being used for the contents of the document.
+* To change the page layout, we can use the page-layout option in the YAML header of the document. We can use either `page-layout: article` and `page-layout: full` to change the proportions of our document. The "article" option is made to optimize the size of the main panel for reading, whereas the "full" option more flexibly adapts to the width of the current window. Note that in the case of the example exercises, nothing dramatically will change, as our margins are relatively small (with only the right margin being used for the contents of the document.
 
 ##### 4.3.3.1.1 Option 2: Manually defining the proportions of the document
+* To manually change the proportions of our report, we can set the width of each section. Specifically, we can set the following options:
+  * `sidebar-width`: define the width of the sidebar, that can show the contents of your document/report.
+  * `body-width`:  Set the width of the main text panel
+  * `margin-width`: Set how wide the margins of your document are.
+  * `gutter-width`: Set how wide the gutter (space between the different parts of your document, for example between the main body and sidebar) should be.
+
+* For example, we can set these options with the following code:
 ```
 format: 
   html:
@@ -281,12 +288,12 @@ format:
 ```
 
 #### 4.3.3.2 Changing fonts and text formatting
-We can customize our Quarto documents, by changing the fonts that our texts are rendered in. This includes not only the font type itself, but also the colour of the text, and font size. To change the font and text, we can specify the following commands, under the format options in the YAML header. Note that the exact location of the commands, may depend on the output format for your document (e.g. these commands need to be specified differently, if you render as a html with knitr, versus when you render as a pdf with latex). For example, in the code below, we show an example on how to format the font and text in a html report. The following options can be adjusted to change your font and text formatting:
+* We can customize our Quarto documents, by changing the fonts that our texts are rendered in. This includes not only the font type itself, but also the colour of the text, and font size. To change the font and text, we can specify the following commands, under the format options in the YAML header. Note that the exact location of the commands, may depend on the output format for your document (e.g. these commands need to be specified differently, if you render as a html with knitr, versus when you render as a pdf with latex). For example, in the code below, we show an example on how to format the font and text in a html report. The following options can be adjusted to change your font and text formatting:
 
-* mainfont: with this option, we can change the main font in our document. For example: `mainfont: Calibri`
-* monofont: with this option, we can change the monospace font in our document. For example: `monofont: Roboto`
-* fontsize: We can change the size of the font used for our texts. For example: `fontsize: 16pt`
-* fontcolor: We can change the color of our texts, by specifying either a named color, or a hex code. For example: `fontcolor: "#006400"` can be used to colour the text dark green.
+  * mainfont: with this option, we can change the main font in our document. For example: `mainfont: Calibri`
+  * monofont: with this option, we can change the monospace font in our document. For example: `monofont: Roboto`
+  * fontsize: We can change the size of the font used for our texts. For example: `fontsize: 16pt`
+  * fontcolor: We can change the color of our texts, by specifying either a named color, or a hex code. For example: `fontcolor: "#006400"` can be used to colour the text dark green.
 
 ```
 format: 
@@ -298,11 +305,11 @@ format:
 ```
 
 #### 4.3.3.3 Changing other visual elements and custom css themes
-Aside from these examples shown above, there are many more options we can change. We will not cover all in detail, but we will provide some examples of the elements you can change. For example, we can change the colours of specific types of texts (e.g. `$link-color`, change the background colour (`$body-bg`), change the size of specific headers (e.g. `$h3-font-size`), or change the header banner (`title-block-banner`).
+* Aside from these examples shown above, there are many more options we can change. We will not cover all in detail, but we will provide some examples of the elements you can change. For example, we can change the colours of specific types of texts (e.g. `$link-color`, change the background colour (`$body-bg`), change the size of specific headers (e.g. `$h3-font-size`), or change the header banner (`title-block-banner`).
 
-Additionally, you can create a custom .css formatting file, in which you specify as many visual aspects for your reports as you wish. You can then simply refer to this file, by adding the code `theme: custom.css` or `css: custom.css` to your YAML header, where custom.css is the location of your css file. For an extended reference for css formatting, see [this link](https://www.w3schools.com/css/css_syntax.ASP).
+* Additionally, you can create a custom .css formatting file, in which you specify as many visual aspects for your reports as you wish. You can then simply refer to this file, by adding the code `theme: custom.css` or `css: custom.css` to your YAML header, where custom.css is the location of your css file. For an extended reference for css formatting, see [this link](https://www.w3schools.com/css/css_syntax.ASP).
 
-For an extended list of all visual formatting, for the different output types of Quarto documents, see [the Quarto reference materials](https://quarto.org/docs/guide/).
+* For an extended list of all visual formatting, for the different output types of Quarto documents, see [the Quarto reference materials](https://quarto.org/docs/guide/).
 
 
 ### 4.3.4 Figure and table formatting options
