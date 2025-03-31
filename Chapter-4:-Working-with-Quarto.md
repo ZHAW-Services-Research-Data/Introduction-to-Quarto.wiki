@@ -48,6 +48,7 @@ jupyter: python3
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_011_SourceMode.png]]
 * Working in source mode can give some more flexibility and options for editing the code. However, it is perfectly possible to work in either mode, and in the end, it's a matter of preference which mode you choose to work in.
 * When using Visual Studio Code, documents are standard opened in source mode, but you can switch to visual mode, by right clicking in the document, and selecting "Edit in Visual Mode".. Note that this requires the Quarto extension to be installed.
+
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_038_VisualMode.png]]
 
 
