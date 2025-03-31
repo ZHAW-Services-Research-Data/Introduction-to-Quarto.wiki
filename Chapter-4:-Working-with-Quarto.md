@@ -170,78 +170,78 @@ When working in Rstudio, there are two ways in which you can add a code block to
   * Options for adding elements to the document and language settings
   * Options for changing text formatting
   * Options for changing figure/table formatting
-  * global options for code blocks
+  * Global options for code blocks
 
 * We will discuss the most important options in the next sections. Keep in mind, that there may be additional options, in case you want to further customize your document. For a more exhaustive list, see [the following link](https://quarto.org/docs/reference/formats/opml.html). To get to know the settings, you can start working with the prepared [Quarto document here](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/Guided-exercises/Exercise03_Header/Exercise03.qmd).
 
 ### 4.3.1 Document information
-In the first category, we can define information on our document itself. Some of this information, is already asked when creating the document, namely the title and date. We can however change these options in our YAML header, and add some additional information, such as the date the document was created or modified, abstract information, and DOI information. 
+* In the first category, we can define information on our document itself. Some of this information, is already asked when creating the document, namely the title and date. We can however change these options in our YAML header, and add some additional information, such as the date the document was created or modified, abstract information, and DOI information. 
 
 #### 4.3.1.1 General information
-When creating the document, you will typically need to fill out a name for the document, and (an) author names(s). If you then check your YAML header, you will notice these options are present as (for the presented example exercise):
+* When creating the document, you will typically need to fill out a name for the document, and (an) author names(s). If you then check your YAML header, you will notice these options are present as (for the presented example exercise):
 
-* `name: "Exercise 3: YAML header"`
-* `author: "Felix Moerman`
+  * `name: "Exercise 3: YAML header"`
+  * `author: "Felix Moerman`
 
-You can change these later, to alter the name and author(s) that appear in your report. For example, try changing the title in the document to "Exercise 3: YAML header - changed version", and the author to your own name.
+* You can change these later, to alter the name and author(s) that appear in your report. For example, try changing the title in the document to "Exercise 3: YAML header - changed version", and the author to your own name.
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_032_title.png]]
 
 #### 4.3.1.2 Dates
-You can also provide information on the date(s) that you worked on the document. This can be especially useful if you will have different versions of the document over time, or in case you are collaborating on a report together with someone else, to make sure you can work on the latest version of the document. To add information for the dates, you have two options you can define.
+* You can also provide information on the date(s) that you worked on the document. This can be especially useful if you will have different versions of the document over time, or in case you are collaborating on a report together with someone else, to make sure you can work on the latest version of the document. To add information for the dates, you have two options you can define.
 
-* date: This option is typically used to set the date on which you first created the document. Normally, you will leave this value unchanged afterwards. For example, we can add a starting date to our Quarto document, by adding `date: "08/20/2024"` to the YAML Header.
-* date-modified: This second options, is usually used to set when you have modified the current version of the document, to allow for easy tracking of the versions. For example exercises, we can add a modification date by assigning the current date to the date-modified option, for example: `date-modified: "08/22/2024"`
+  * date: This option is typically used to set the date on which you first created the document. Normally, you will leave this value unchanged afterwards. For example, we can add a starting date to our Quarto document, by adding `date: "08/20/2024"` to the YAML Header.
+  * date-modified: This second options, is usually used to set when you have modified the current version of the document, to allow for easy tracking of the versions. For example exercises, we can add a modification date by assigning the current date to the date-modified option, for example: `date-modified: "08/22/2024"`
 
-Note that standard, Quarto may expect the format "mm/dd/yyyy", not "dd/mm/yyyy". Now that you have added both options, the header should look something like the following:
+* Note that standard, Quarto may expect the format "mm/dd/yyyy", not "dd/mm/yyyy". Now that you have added both options, the header should look something like the following:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_033_date.png]]
 
 #### 4.3.1.3 Abstract
-We can also use the YAML header to add an abstract to our document. This may be especially useful, when using Quarto to create a manuscript or a report format. To add and modify the abstract, you can add the following commands to the YAML header:
-* abstract: Here, you can write your abstract between quotation marks. For the exercise, you can either write your own abstract, or otherwise add the following example to the YAML header: `abstract: "This exercise guides the user through some of the more commonly used options for the YAML header of a Quarto file. The presented options are a non-exhaustive list of options, that may be useful to know, when creating your own Quarto reports/dashboard/presentations."`
-* abstract-title: With this command, you can change the title under which the abstract is displayed in your document. For example, we can change the title from "Abstract" to "Summary", by adding the command `abstract-title: "Summary"` to the YAML header.
+* We can also use the YAML header to add an abstract to our document. This may be especially useful, when using Quarto to create a manuscript or a report format. To add and modify the abstract, you can add the following commands to the YAML header:
+  * abstract: Here, you can write your abstract between quotation marks. For the exercise, you can either write your own abstract, or otherwise add the following example to the YAML header: `abstract: "This exercise guides the user through some of the more commonly used options for the YAML header of a Quarto file. The presented options are a non-exhaustive list of options, that may be useful to know, when creating your own Quarto reports/dashboard/presentations."`
+  * abstract-title: With this command, you can change the title under which the abstract is displayed in your document. For example, we can change the title from "Abstract" to "Summary", by adding the command `abstract-title: "Summary"` to the YAML header.
 
-After adding these changes to the header, the rendered document should look somewhat like this:
+* After adding these changes to the header, the rendered document should look somewhat like this:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_034_asbtract.png]]
 
 #### 4.3.1.4 DOI
-Finally, we can also use the YAML header to provide information on the DOI of our document. This can be very useful, either if the Quarto document itself is published under a DOI, or if it is, for example, a report associated with a publication that has a DOI.
+* Finally, we can also use the YAML header to provide information on the DOI of our document. This can be very useful, either if the Quarto document itself is published under a DOI, or if it is, for example, a report associated with a publication that has a DOI.
 
-* doi: You can provide doi information, by adding the command `doi: xxxx `, where you should replace the "xxxx" with your DOI number.ns
+  * doi: You can provide doi information, by adding the command `doi: xxxx `, where you should replace the "xxxx" with your DOI number.
 
 ### 4.3.2 Adding elements to the document and language settings
 
 #### 4.3.2.1 Adding a table of contents
-Quarto can automatically generate a table of contents for our documents. This table of contents is based on the headings that you have defined in your documents. It is therefore strongly recommended to be consistent with your numbering and header levels, to make sure your table of contents corresponds with the used numbering/ordering if your texts, or even better, to number your sections automatically. To add a table of contents, you can add the command `toc: true` to the YAML header. It should now appear in your document, for example here on the right side of the html output file:
+* Quarto can automatically generate a table of contents for our documents. This table of contents is based on the headings that you have defined in your documents. It is therefore strongly recommended to be consistent with your numbering and header levels, to make sure your table of contents corresponds with the used numbering/ordering if your texts, or even better, to number your sections automatically. To add a table of contents, you can add the command `toc: true` to the YAML header. It should now appear in your document, for example here on the right side of the html output file:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_029_toc.png]]
 
-Additionally, you can modify the table of contents, by defining to what level of depth (i.e. what level of the headers), the table of contents should be made. For example, adding the command `toc-depth: 3` to the YAML header, will limit the depth of the table of contents to header level 3. Aside from the depth of the table of contents, we can also change its title, using the toc-title command. We can, for example, change the title to "Contents" with the command `toc-title: Contents`:
+* Additionally, you can modify the table of contents, by defining to what level of depth (i.e. what level of the headers), the table of contents should be made. For example, adding the command `toc-depth: 3` to the YAML header, will limit the depth of the table of contents to header level 3. Aside from the depth of the table of contents, we can also change its title, using the toc-title command. We can, for example, change the title to "Contents" with the command `toc-title: Contents`:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_030_toc.png]]
 
 #### 4.3.2.2 Adding numbering of sections
-Standard, the sections (headers) of Quarto documents are not numbered. You can enable automatic numbering of sections in your document, by adding the `number-sections: true` command to the YAML header of your Quarto document. Note how, after setting the numbering to true, the sections are now numbered both in the headers themselves, and in the table of contents.
+* Standard, the sections (headers) of Quarto documents are not numbered. You can enable automatic numbering of sections in your document, by adding the `number-sections: true` command to the YAML header of your Quarto document. Note how, after setting the numbering to true, the sections are now numbered both in the headers themselves, and in the table of contents.
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_031_numbers.png]]
 
-If you further wish to customize the automatic numbering, you can adjust the starting number using the "offset" option. For example you can start numbering from 3, or from 2.2, you can add the command `number-offset: 2` or `number-offset: [2,1]` to your YAML header. Additionally, you can change the level of your headers as well, for example by changing the second level headers to a first level in the numbering, with the command `shift-heading-level-by: -1`.
+* If you further wish to customize the automatic numbering, you can adjust the starting number using the "offset" option. For example you can start numbering from 3, or from 2.2, you can add the command `number-offset: 2` or `number-offset: [2,1]` to your YAML header. Additionally, you can change the level of your headers as well, for example by changing the second level headers to a first level in the numbering, with the command `shift-heading-level-by: -1`.
 
 #### 4.3.2.3 Managing citations and bibliography
-Especially when using Quarto to write documents such as reports, manuscripts, supplementary materials for papers, etc., it can be important to be able to included references and citations to other works. Luckily, it is also possible to manage citations and references using Quarto as well. To do so, you will need two things:
+* Especially when using Quarto to write documents such as reports, manuscripts, supplementary materials for papers, etc., it can be important to be able to included references and citations to other works. Luckily, it is also possible to manage citations and references using Quarto as well. To do so, you will need two things:
 
-1. A bibliography (either as file or included in the YAML header).
-1. A citation style file.
+1. A bibliography (either as bibliography file stored in your project folder, or with the bibliography directly included in the YAML header of your Quarto file).
+1. A citation style file included in your project folder.
 
-Additionally, if you are using a citation style with a short format for the journals, you may need to include a file containing the abbreviations of the journal names, to be used when formatting your citations. Below, we'll explain how you can set the settings for citations and bibliographies in your Quarto documents.
+* Additionally, if you are using a citation style with a short format for the journals, you may need to include a file containing the abbreviations of the journal names, to be used when formatting your citations. Below, we'll explain how you can set the settings for citations and bibliographies in your Quarto documents.
 
 ##### 4.3.2.3.1 Adding a bibliography file
-You can include your bibliography file either as a CSL file, or a bibtex file. Many citation management programs (e.g. zotero), will give you the option to export your collection of references in (one of) these formats, so feel free to export and use your own citation file. However, for the sake of this exercise, you can find an example bibtex file in the folder of exercise 3 [here](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/R_version/Exercise03_Header/example_bibtex.bib). You can link this bibliography file in your Quarto document, by adding the following code to your YAML header section: `bibliography: "example_bibtex.bib"`. Note that if you used your own bibliography file, you may need to change "example_bibtex.bib" to the path of your own bibtex/CSL file.
+* You can include your bibliography file either as a CSL file, or a bibtex file. Many citation management programs (e.g. zotero), will give you the option to export your collection of references in (one of) these formats, so feel free to export and use your own citation file. However, for the sake of this exercise, you can find an example bibtex file in the folder of exercise 3 [here](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/Guided-exercises/Exercise03_Header/example_bibtex.bib). You can link this bibliography file in your Quarto document, by adding the following code to your YAML header section: `bibliography: "example_bibtex.bib"`. Note that if you used your own bibliography file, you may need to change "example_bibtex.bib" to the path of your own bibtex/CSL file.
 
 ##### 4.3.2.3.2 Adding a Citation Style File
-By adding the bibliography, Quarto can find our references, but it still does not know how to format them correctly. To add this information, we should add a Citation Style (csl) file. Csl files are structured XML files, containing the information on how to format citations for a journal. To read more about the project on citation style files, you can visit the the [CSL project site](https://citationstyles.org/), or you can find a collection of prepared csl files for many journals on their [github page](https://github.com/citation-style-language/styles). For the sake of the exercise, we have already added a citation style file with the formatting for Nature in the exercise folder. To include the citation style file, you can add the following code to the YAML header: `csl: "nature.csl"`
+* By adding the bibliography, Quarto can find our references, but it still does not know how to format them correctly. To add this information, we should add a Citation Style (csl) file. Csl files are structured XML files, containing the information on how to format citations for a journal. To read more about the project on citation style files, you can visit the the [CSL project site](https://citationstyles.org/), or you can find a collection of prepared csl files for many journals on their [github page](https://github.com/citation-style-language/styles). For the sake of the exercise, we have already added a citation style file with the formatting for Nature in the exercise folder. To include the citation style file, you can add the following code to the YAML header: `csl: "nature.csl"`
+
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_035_csl.png]]
 
-##### 4.3.2.3.3 Adding a file with journal name abbreviations
-Finally, if we are using a format where our journal names are abbreviated in the references, we need to provide Quarto with a 
+* When using a different citation style/file, you will need to change the previous code to reflect that different file or filepath.
 
-##### 4.3.2.3.4 Adding citations
+##### 4.3.2.3.3 Adding citations
 With these steps takes, we can finally start adding citations to our text. To add a reference to the text, you can add the code `[@reference_name]` to your text blocks, where the "reference_name" should be replaced with the name under which your reference is stored in the bibliography file. For example, I will add the code `[@wickham_ggplot2_2016]` to the text, to reference the ggplot2 package reference material in the text. After doing so, there will now appear an (for the html output) interactive reference (displayed as a subscript 1, given that we are using the nature formatting style), which, when hovered over, shows the reference to Wickhams work. 
 
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_036_citation.png]]
@@ -253,7 +253,7 @@ At this point, Quarto will automatically generate a reference list at the bottom
 Note also that this way of references with the "@" between the square brackets, is similar to how Quarto handles mentioning tables or figures. This is, because this notation is a specific case of the cross-referencing function in Quarto, that we will discuss in a next section.
 
 
-##### 4.3.2.3.5 Further modifying citation and reference formatting
+##### 4.3.2.3.4 Further modifying citation and reference formatting
 It is also possible to further change how citations will be displayed or behave in your documents. We will discuss a few of examples of these options below, but note that this list is not exhaustive. For a more extensive explanation on all the ways to modify citation behaviour, see [this list](https://quarto.org/docs/authoring/citations.html). The following examples can be added to the YAML header, to modify citation and reference behaviour:
 
 * citation-location: You can use this option, to change whether the citations should be displayed at the bottom of your document `citation-location: document`, or on the right margin of the page `citation-location: margin`.
