@@ -151,11 +151,11 @@ When working in Rstudio, there are two ways in which you can add a code block to
 * These options are primarily used when cross-referencing to specific code blocks or figures, in your document. You may, for example, want to call a specific figure in a later code block, or look for a specific value from a code block (see the next section).
 
 
-#### 4.2.3.4 Adding cross-references to images/tables
+#### 4.2.3.3 Adding cross-references to images/tables
 * After we've for example added a caption to a figure, we can refer to it in our text. This can be done by using the code `[@reference]` to cite other elements, for example the figure caption. As you'll also see below, this is exactly the same formatting as is used for adding citations to a Quarto document. This is, because citations are simply a special case of a cross-reference.
 
 
-#### 4.2.3.5 Other code block options
+#### 4.2.3.4 Other code block options
 * We provided here an overview of commonly used code block options, but the list we provided is by far not exhaustive. Other options include commands to change figure formatting, change other behaviour in output (for example options for including/excluding messages in the output), reading in files in code chunks, using prompts, etc. We will not discuss all these options here, but you can find a detailed list of all possibilities [under this link](https://quarto.org/docs/reference/cells/cells-knitr.html).
 
 ## 4.3 Changing the YAML header
