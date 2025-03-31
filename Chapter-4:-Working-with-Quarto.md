@@ -110,13 +110,14 @@ To test this option, add the code `#| eval: false` in the first code block, wher
 
 If we, for example, change the option we added before from `#| eval: false` to `#| echo: false`, we can see that the result is being printed, but the code itself is now no longer visible.
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_022_example.png]]
-You can easily test the difference yourself, if you want to test deeper: should you include` #| eval: false` in the first code chunk (remove it elsewhere), and then run the code, it would cause an error, as the third code chunk tries to use the value x, which is now not being created. In contrase, if you add `#| echo: false` to the first block, the code will no longer be visible, but the Quarto file runs normally, as in the background, x is being made.
 
-* output: Echo will only hide the code itself, but not the output that is being produced. To disbale the output of a code chunk, you can add the command `#| output: false` to the top of the code chunk. This disables all output, that our code might produce in the R console.
+* You can easily test the difference yourself, if you want to test deeper: should you include` #| eval: false` in the first code chunk (remove it elsewhere), and then run the code, it would cause an error, as the third code chunk tries to use the value x, which is now not being created. In contrast, if you add `#| echo: false` to the first block, the code will no longer be visible, but the Quarto file runs normally, as in the background, x is being made.
 
-To test this, we can add the command `#| output: false` to the start of the third code chunk (alongside the `#| echo: false` command). Now, when we run the Quarto file, both the code and the output are no longer visible, but in the background, the commands are still being processed, and the value z has been created. To verify this, make a fourth cell, in which you only include two lines of code:
-* `print("This is the fourth cell"`
-* `print(x)`
+* output: Echo will only hide the code itself, but not the output that is being produced. To disable the output of a code chunk, you can add the command `#| output: false` to the top of the code chunk. This disables all output, that our code might produce in the R console.
+
+* To test this, we can add the command `#| output: false` to the start of the third code chunk (alongside the `#| echo: false` command). Now, when we run the Quarto file, both the code and the output are no longer visible, but in the background, the commands are still being processed, and the value z has been created. To verify this, make a fourth cell, in which you only include two lines of code:
+  * `print("This is the fourth cell")`
+  * `print(x)`
 
 After doing so, the value of z (100) should still be printed, but only in this new fourth cell.
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_023_example.png]]
