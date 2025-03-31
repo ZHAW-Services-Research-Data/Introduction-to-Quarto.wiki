@@ -315,16 +315,16 @@ format:
 ### 4.3.4 Figure and table formatting options
 
 #### 4.3.4.1 Setting global image options
-Quarto allows us to define a set of options, that will influence the way that images are displayed in our reports. These settings are then applied to any ggplot figures (for R) or matplotlib figures (for Python), that we create in our document. Although we can also in each code cell (with some exceptions for the image dimension in Python) or for each graph/image can define these options, generally it can be very convenient, to predefine your image options. This both saves you time (that you would otherwise need to define these options for each image), and allows you to easily update and homogenize your formatting for images, by changing a single line in your document. The following options can be set for images in quarto:
+* Quarto allows us to define a set of options, that will influence the way that images are displayed in our reports. These settings are then applied to any ggplot figures (for R) or matplotlib figures (for Python), that we create in our document. Although we can also in each code cell (with some exceptions for the image dimension in Python) or for each graph/image can define these options, generally it can be very convenient, to predefine your image options. This both saves you time (that you would otherwise need to define these options for each image), and allows you to easily update and homogenize your formatting for images, by changing a single line in your document. The following options can be set for images in quarto:
 
-* fig-width: The width in which images should be displayed, for example, `fig-width: 350px` will set image width to 350 pixels.
-* fig-height: The height in which images should be displayed, for example, `fig-height: 4in` will set image height to 4 inches.
-* fig-format: The output/file format, in which images should be created, such as pdf, png, svg, etc. For example, `fig-format: svg` will ensure images are created as svg files.
-* fig-dpi: Determines the image resolution, expressed in dots per inch. For example `fig-dpi: 250` will set the resolution to 250 dots per inch.
-* fig-asp: The aspect ratio of the image. For example, `fig-asp: 1` will ensure images are square. Note that, when using this option, only one of the fig-width or fig-height options should be set, as the other one will be calculated. Say that we defined fig-width as 500 pixels, and fig-asp as 0.5, the height will be calculated as fig-width*fig-asp, which equals 500 pixels * 0.5 = 250 pixels. This aspect ratio option can only be used, when using knitr as a renderer (i.e., in most cases when working with R).
+  * fig-width: The width in which images should be displayed, for example, `fig-width: 350px` will set image width to 350 pixels.
+  * fig-height: The height in which images should be displayed, for example, `fig-height: 4in` will set image height to 4 inches.
+  * fig-format: The output/file format, in which images should be created, such as pdf, png, svg, etc. For example, `fig-format: svg` will ensure images are created as svg files.
+  * fig-dpi: Determines the image resolution, expressed in dots per inch. For example `fig-dpi: 250` will set the resolution to 250 dots per inch.
+  * fig-asp: The aspect ratio of the image. For example, `fig-asp: 1` will ensure images are square. Note that, when using this option, only one of the fig-width or fig-height options should be set, as the other one will be calculated. Say that we defined fig-width as 500 pixels, and fig-asp as 0.5, the height will be calculated as fig-width*fig-asp, which equals 500 pixels * 0.5 = 250 pixels. This aspect ratio option can only be used, when using knitr as a renderer (i.e., in most cases when working with R).
 
 #### 4.3.4.2 Table rendering
-Quarto has access to different methods/packages, that can be used to render tables. We can define in our YAML header, what the default method for rendering tables should be. This can be done, using the code `df-print: xxx`, where the xxx should be replaced by your preferred method. The following methods are available for rendering tables:
+* Quarto has access to different methods/packages, that can be used to render tables. We can define in our YAML header, what the default method for rendering tables should be. This can be done, using the code `df-print: xxx`, where the xxx should be replaced by your preferred method. The following methods are available for rendering tables:
 
 1. `df-print: default`: Use the default S3 method for the data frame. 
 1. `df-print: kable`: Markdown table using the knitr::kable() function.
@@ -332,7 +332,7 @@ Quarto has access to different methods/packages, that can be used to render tabl
 1. `df-print: paged`: HTML table with paging for row and column overflow.
 
 ### 4.3.5 Global options for code blocks
-In a previous section of this chapter, we discussed how we can define options to code blocks, to change the output for that code block. For example, we discussed how we can add something like `#| echo: false` to the top of the code block, to prevent the code from being printed in the report. We can, however, also change these options globally, to alter how code blocks standardly behave in our Quarto document. This can be done, by specifying these same options that we saw before (e.g. warning, error, output, echo), under an execute option in the YAML header of our quarto document. For example, say that we want to change our documents, so that  we suppress warnings and errors, prevent code from being included, but output to be printed, we can do that, by adding the following code to our YAML header:
+* In a previous section of this chapter, we discussed how we can define options to code blocks, to change the output for that code block. For example, we discussed how we can add something like `#| echo: false` to the top of the code block, to prevent the code from being printed in the report. We can, however, also change these options globally, to alter how code blocks standardly behave in our Quarto document. This can be done, by specifying these same options that we saw before (e.g. warning, error, output, echo), under an execute option in the YAML header of our quarto document. For example, say that we want to change our documents, so that  we suppress warnings and errors, prevent code from being included, but output to be printed, we can do that, by adding the following code to our YAML header:
 
 ```
 execute:
@@ -342,20 +342,20 @@ execute:
   output: true
 ```
 
-Note that with this command, we changed the standard behaviour, but you can still override these options for individual code cells, by changing the options in the top of the code cells.
+* Note that with this command, we changed the standard behaviour, but you can still override these options for individual code cells, by changing the options in the top of the code cells.
 
 ### 4.3.6 Quarto rendering options
-A final type of YAML-header options that we'll discuss is the options to change how your Quarto document is rendered. Some of these options you already briefly saw, when we discussed how to create a first Quarto document. When creating the documents using Rstudio, you had to select knitr as a rendered, whereas when creating a Quarto document for Python using Visual Studio Code, you were told to add the code `jupyter: python3`. These options are used during the rendering process, to inform Quarto how the code cells need to be interpreted. There are, however, some other options you may want to specify to change the rendering of your documents.
+* A final type of YAML-header options that we'll discuss is the options to change how your Quarto document is rendered. Some of these options you already briefly saw, when we discussed how to create a first Quarto document. When creating the documents using Rstudio, you had to select knitr as a rendered, whereas when creating a Quarto document for Python using Visual Studio Code, you were told to add the code `jupyter: python3`. These options are used during the rendering process, to inform Quarto how the code cells need to be interpreted. There are, however, some other options you may want to specify to change the rendering of your documents.
 
 #### 4.3.6.1: Output file settings
-If you want to automatically save your report, after rendering the document, you can specify in the YAML header, how/where it should be saved. This can be done by setting two options in the YAML header.
+* If you want to automatically save your report, after rendering the document, you can specify in the YAML header, how/where it should be saved. This can be done by setting two options in the YAML header.
 
-* output-file: With this option, you can set the name of the file, for example: `output-file = example_report`.
-* output-ext: With this option, you can define the extension of the output document, for example `output-ext: html`
+  * output-file: With this option, you can set the name of the file, for example: `output-file = example_report`.
+  * output-ext: With this option, you can define the extension of the output document, for example `output-ext: html`
 
 #### 4.3.6.2: Input file settings
 * template: You can also define an input file, if you want to use a document as a template. This can be especially useful, if you are working on multiple reports, that you want to have the same formatting. In this case, you can make any changes to the formatting in your template file, and then simply for your other reports, read the template file as input. To use a template input, you can add the following code to your YAML-header: `template: template_file_location`, where template_file_location should be replaced with the path to your template file.
 * resource-path: Additionally, you can define a location where your resources (for example datafile, images, etc), are stored. This can be done by adding the code `resource-path: location_of_input_folder/` to your YAML header, where location_of_input_folder/ should be replaced with the path to your folder containing the input files.
 
 #### 4.3.6.3 Other options
-Additionally, you can change some more specific options, such as options on whether files from intermediate rendering steps (e.g. markdown files, latex files) should be kept, to change the behaviour of the ipython and plotly modules, etc. Unless you have some specific needs for these files or to change that behaviour, it is unlikely that you'll need to change these options. However, if you want or need to change more of these options, we refer you to the Quarto reference page [here](https://quarto.org/docs/reference/).
+Finally, you can change some more specific options, such as options on whether files from intermediate rendering steps (e.g. markdown files, latex files) should be kept, to change the behaviour of the ipython and plotly modules, etc. Unless you have some specific needs for these files or to change that behaviour, it is unlikely that you'll need to change these options. However, if you want or need to change more of these options, we refer you to the Quarto reference page [here](https://quarto.org/docs/reference/).
