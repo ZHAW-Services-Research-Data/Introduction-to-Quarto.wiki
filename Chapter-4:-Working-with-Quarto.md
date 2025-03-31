@@ -70,7 +70,7 @@ jupyter: python3
 ## 4.2 Using code and text blocks
 In this part of the materials, you'll learn how to use code and text blocks in Quarto documents. Code blocks, containing either Python code, or R code, depending on the environment you are working in, can be used to process commands, to for example perform data processing steps, data analysis, create figures and graphs, or to extract and display results or values from your data/statistical analyses. Text blocks, on the other had, are used to write accompanying text to your code blocks. They can be used to comment on your statistical analyses, interpret figures, create structure in your documents using headers, etc.
 
-As you've seen above, code blocks appear in your Quarto documents as the grey-shaded blocks in the Quarto document, and the final rendered documents:
+* As you've seen above, code blocks appear in your Quarto documents as the grey-shaded blocks in the Quarto document, and the final rendered documents:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_009_CodeBlock.png]]
 
 ### 4.2.1 Creating code blocks
@@ -87,92 +87,92 @@ When working in Rstudio, there are two ways in which you can add a code block to
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_040_VSC_new_cell.png]]
 
 ### 4.2.2 Creating/using text blocks
-Creating text blocks in Quarto is very simple: any piece of the quarto document, that is not either the YAML header, or a code block, will be treated as a text block. You can write in the text block using the markdown syntax, discussed in the previous chapter.
+* Creating text blocks in Quarto is very simple: any piece of the quarto document, that is not either the YAML header, or a code block, will be treated as a text block. You can write in the text block using the markdown syntax, discussed in the previous chapter.
 
-In the strictest sense of the word, there are therefore no true text blocks: the entire document is treated as a whole. Contrary to the code blocks, where you can change the behaviour of individual blocks (see the next section), you can't easily change the formatting of a single text block. Instead, if you want to change the formatting of your text, you can either change the global settings of the document, using the YAML header at the top of the quarto(.qmd) file, or change the formatting of individual lines using the markdown syntax, or html code. Changing global options with the YAML header will be discussed later in this chapter.
+* In the strictest sense of the word, there are therefore no true text blocks: the entire document is treated as a whole. Contrary to the code blocks, where you can change the behaviour of individual blocks (see the next section), you can't easily change the formatting of a single text block. Instead, if you want to change the formatting of your text, you can either change the global settings of the document, using the YAML header at the top of the quarto(.qmd) file, or change the formatting of individual lines using the markdown syntax, or html code. Changing global options with the YAML header will be discussed later in this chapter.
 
 ### 4.2.3 Setting code block options
-In some cases, we may want to modify the way our code blocks return output or behave. For example, take the case from above, where we loaded the Tidyverse package. If you would open the final html document, you would see that this code returns a bunch of information, such as some warnings and some information of potential conflicts:
+* In some cases, we may want to modify the way our code blocks return output or behave. For example, take the case from above, where we loaded the Tidyverse package. If you would open the final html document, you would see that this code returns a bunch of information, such as some warnings and some information of potential conflicts:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_019_output.png]]
 
-This may be useful for you to know, but it is likely not informative to include in your report or presentation. You can change the behaviour of code chunks, by adding specific commands, starting with `#|`, at the top of the code chunk. These commands follow YAML syntax, justas the header of the Quarto file, and can be used to a number of effects, some of which we will discuss below. To work through the different options, we will use another exercise document. You can find the .qmd for the document under [this link](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/Guided-exercises/Exercise02_CodeOptions/Exercise_02.qmd):
+* This may be useful for you to know, but it is likely not informative to include in your report or presentation. You can change the behaviour of code chunks, by adding specific commands, starting with `#|`, at the top of the code chunk. These commands follow YAML syntax, justas the header of the Quarto file, and can be used to a number of effects, some of which we will discuss below. To work through the different options, we will use another exercise document. You can find the .qmd for the document under [this link](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/Guided-exercises/Exercise02_CodeOptions/Exercise_02.qmd):
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_020_example.png]]
 
 #### 4.2.3.1: Disabling code chunks and modifying code output
-Several commands can be used to either disable the code chunk itself, or to change how it returns output.
+* Several commands can be used to either disable the code chunk itself, or to change how it returns output.
 
-* eval: This options can be used to prevent a code chunk from being run. This can be especially useful, when one is still developing the analyses, and you way want to disable certain steps (e.g. certain analyses, or certain processing steps), without actually removing the code itself. To use this option, add the code `#| eval: false` to the top of your code chunk.
+  * eval: This options can be used to prevent a code chunk from being run. This can be especially useful, when one is still developing the analyses, and you way want to disable certain steps (e.g. certain analyses, or certain processing steps), without actually removing the code itself. To use this option, add the code `#| eval: false` to the top of your code chunk.
 
-To test this option, add the code `#| eval: false` in the first code block, where we calculate the multiplication. After running the script, we can still see the code, but in contrast to without the option, we no longer see the printed result. The value z does not exist in our script at this point, as the entire chunk of code where it has been calculated is not being evaluated by R, and the printed value is no longer visible.
+* To test this option, add the code `#| eval: false` in the first code block, where we calculate the multiplication. After running the script, we can still see the code, but in contrast to without the option, we no longer see the printed result. The value z does not exist in our script at this point, as the entire chunk of code where it has been calculated is not being evaluated by R, and the printed value is no longer visible.
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_021_example.png]]
 
-* echo: This option determines whether the code itself is included in the final document. It basically gives you an option to hide the code that you write. In contrast to eval, the code is still being run. 
+  * echo: This option determines whether the code itself is included in the final document. It basically gives you an option to hide the code that you write. In contrast to eval, the code is still being run. 
 
-If we, for example, change the option we added before from `#| eval: false` to `#| echo: false`, we can see that the result is being printed, but the code itself is now no longer visible.
+* If we, for example, change the option we added before from `#| eval: false` to `#| echo: false`, we can see that the result is being printed, but the code itself is now no longer visible.
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_022_example.png]]
 
 * You can easily test the difference yourself, if you want to test deeper: should you include` #| eval: false` in the first code chunk (remove it elsewhere), and then run the code, it would cause an error, as the third code chunk tries to use the value x, which is now not being created. In contrast, if you add `#| echo: false` to the first block, the code will no longer be visible, but the Quarto file runs normally, as in the background, x is being made.
 
-* output: Echo will only hide the code itself, but not the output that is being produced. To disable the output of a code chunk, you can add the command `#| output: false` to the top of the code chunk. This disables all output, that our code might produce in the R console.
+  * output: Echo will only hide the code itself, but not the output that is being produced. To disable the output of a code chunk, you can add the command `#| output: false` to the top of the code chunk. This disables all output, that our code might produce in the R console.
 
 * To test this, we can add the command `#| output: false` to the start of the third code chunk (alongside the `#| echo: false` command). Now, when we run the Quarto file, both the code and the output are no longer visible, but in the background, the commands are still being processed, and the value z has been created. To verify this, make a fourth cell, in which you only include two lines of code:
   * `print("This is the fourth cell")`
   * `print(x)`
 
-After doing so, the value of z (100) should still be printed, but only in this new fourth cell.
+* After doing so, the value of z (100) should still be printed, but only in this new fourth cell.
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_023_example.png]]
 
-Sometimes, however, we may only want to disable specific types of output from our cells. To give an example, let's remove the echo and output commands from our third cell, where we create and print the vale for z, and instead add the code `library(tidyverse)` to this code chunk. As you can see, the cell now produces a warning, telling us that there are some potential conflicts between the tidyverse package and other R-packages:
+* Sometimes, however, we may only want to disable specific types of output from our cells. To give an example, let's remove the echo and output commands from our third cell, where we create and print the vale for z, and instead add the code `library(tidyverse)` to this code chunk. As you can see, the cell now produces a warning, telling us that there are some potential conflicts between the tidyverse package and other R-packages:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_024_example.png]]
 
-If we include the `#| output: false` command, this warning dissapears, but so does our printed value, that we wanted to keep:
+* If we include the `#| output: false` command, this warning disappears, but so does our printed value, that we wanted to keep:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_025_example.png]]
 
-Here is where the warning and error commands come into play.
-* warning: This command can be used to enable or disable the output of warning messages in R or Python.
-* error: This command can be used to enable or disable the output of error messages in R or Python.
+* Here is where the warning and error commands come into play.
+  * warning: This command can be used to enable or disable the output of warning messages in R or Python.
+  * error: This command can be used to enable or disable the output of error messages in R or Python.
 
-In case you are not familiar with error and warning messages: errors generally indicate, that a command or piece of code did not run correctly, and leads to a stop of the code. Warnings in contrast, are a more gentle indications, telling us that the code did run, but perhaps not entirely as we expected. For example with the tidyverse package, it is telling us that there are other packages loaded with functions that have the same name as some of the names in the Tidyverse package, which could lead to some confusion or unexpected behaviour. If we now instead of `#| output: false` include the command `#| warning: false`, we can see that the normal output is still being printed, but the warnings are no longer visible:
+* In case you are not familiar with error and warning messages: errors generally indicate, that a command or piece of code did not run correctly, and leads to a stop of the code. Warnings in contrast, are a more gentle indications, telling us that the code did run, but perhaps not entirely as we expected. For example with the Tidyverse package, it is telling us that there are other packages loaded with functions that have the same name as some of the names in the Tidyverse package, which could lead to some confusion or unexpected behaviour. If we now instead of `#| output: false` include the command `#| warning: false`, we can see that the normal output is still being printed, but the warnings are no longer visible:
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_026_example.png]]
 
-Be aware: although it is usually good to disable warnings and errors in the final version of your report, it is usually better to leave them visible while you are working, to avoid potential errors.
+* Be aware: although it is usually good to disable warnings and errors in the final version of your report, it is usually better to leave them visible while you are working, to avoid potential mistakes.
 
 * include: one final option for the visibility of output that we can change, is the "include" option. This option is basically a catch-all/override option, to disable any output from our code chunks.
 
-For example, if we add to our third cells the commands `#| warning: true` and `#| include: false`, the warnings as well as regular output will not be show, despite us specifying explicitly that warnings should be printed. This is because the "include" option has now overridden the "warnings" option.
+* For example, if we add to our third cells the commands `#| warning: true` and `#| include: false`, the warnings as well as regular output will not be show, despite us specifying explicitly that warnings should be printed. This is because the "include" option has now overridden the "warnings" option.
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_027_example.png]]
 
 #### 4.2.3.2 Changing labelling options
-The options of code blocks can also be used to change certain labels or names in your document. Here, you have three options you can change.
-* label: This option can be used to assign a label to your code block itself. This can help to create additional structure in your document, and provide some explanation on what the code chunk is being used for. For example, we can use the code `#| label: create_value_x`, to label our first code chunk.
-* fig-cap: This second option can be used to create captions to figures that are being created in a code chunk. For example, we could use the code `#| fig-cap: Fig.1` to create a caption Fig.1 for our figure.
-* fig-alt: This third option can be used to create alternate texts for figures that are being created in a code chunk. For example, we could use the code `#| fig-alt: Histogram` to create an alternative text, describing the figure as a histogram.
+* The options of code blocks can also be used to change certain labels or names in your document. Here, you have three options you can change.
+  * label: This option can be used to assign a label to your code block itself. This can help to create additional structure in your document, and provide some explanation on what the code chunk is being used for. For example, we can use the code `#| label: create_value_x`, to label our first code chunk.
+  * fig-cap: This second option can be used to create captions to figures that are being created in a code chunk. For example, we could use the code `#| fig-cap: Fig.1` to create a caption Fig.1 for our figure.
+  * fig-alt: This third option can be used to create alternate texts for figures that are being created in a code chunk. For example, we could use the code `#| fig-alt: Histogram` to create an alternative text, describing the figure as a histogram.
 
-These options are primarily used when cross-referencing to specific code blocks or figures, in your document. You may, for example, want to call a specific figure in a later code block, or look for a specific value from a code block (see the next section).
+* These options are primarily used when cross-referencing to specific code blocks or figures, in your document. You may, for example, want to call a specific figure in a later code block, or look for a specific value from a code block (see the next section).
 
 
 #### 4.2.3.4 Adding cross-references to images/tables
-After we've for example added a caption to a figure, we can refer to it in our text. This can be done by using the code `[@reference]` to cite other elements, for example the figure caption. As you'll also see below, this is exactly the same formatting as is used for adding citations to a Quarto document. This is, because citations are simply a special case of a cross-reference.
+* After we've for example added a caption to a figure, we can refer to it in our text. This can be done by using the code `[@reference]` to cite other elements, for example the figure caption. As you'll also see below, this is exactly the same formatting as is used for adding citations to a Quarto document. This is, because citations are simply a special case of a cross-reference.
 
 
 #### 4.2.3.5 Other code block options
-We provided here an overview of commonly used code block options, but the list we provided is by far not exhaustive. Other options include commands to change figure formatting, change other behaviour in output (for example options for including/excluding messages in the output), reading in files in code chunks, using prompts, etc. We will not discuss all these options here, but you can find a detailed list of all possibilities [under this link](https://quarto.org/docs/reference/cells/cells-knitr.html).
+* We provided here an overview of commonly used code block options, but the list we provided is by far not exhaustive. Other options include commands to change figure formatting, change other behaviour in output (for example options for including/excluding messages in the output), reading in files in code chunks, using prompts, etc. We will not discuss all these options here, but you can find a detailed list of all possibilities [under this link](https://quarto.org/docs/reference/cells/cells-knitr.html).
 
 ## 4.3 Changing the YAML header
-The YAML header can be used to change the global options for the formatting of the document, the output format, and the rendering options, as well as provide some information on the document. As you can see, when we in the previous examples we worked through, some of the options in the YAML header are created by default, when making the document, specifically, the title, author, standard editor mode (visual or source), and the output format (html in the example we worked through:
+* The YAML header can be used to change the global options for the formatting of the document, the output format, and the rendering options, as well as provide some information on the document. As you can see, when we in the previous examples we worked through, some of the options in the YAML header are created by default, when making the document, specifically, the title, author, standard editor mode (visual or source), and the output format (html in the example we worked through):
 
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Image_028_header.png]]
 
-Several others can, however, be defined to customize your output. These options can be divided in the following categories:
+* Several others can, however, be defined to customize your output. These options can be divided in the following categories:
 
-* Options for document information
-* Options for Quarto rendering process
-* Options for adding elements to the document and language settings
-* Options for changing text formatting
-* Options for changing figure/table formatting
-* global options for code blocks
+  * Options for document information
+  * Options for Quarto rendering process
+  * Options for adding elements to the document and language settings
+  * Options for changing text formatting
+  * Options for changing figure/table formatting
+  * global options for code blocks
 
-We will discuss the most important options in the next sections. Keep in mind, that there may be additional options, in case you want to further customize your document. For a more exhaustive list, see [the following link](https://quarto.org/docs/reference/formats/opml.html). To get to know the settings, you can start working with the prepared [Quarto document here](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/R_version/Exercise03_Header/Exercise03.qmd).
+* We will discuss the most important options in the next sections. Keep in mind, that there may be additional options, in case you want to further customize your document. For a more exhaustive list, see [the following link](https://quarto.org/docs/reference/formats/opml.html). To get to know the settings, you can start working with the prepared [Quarto document here](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/Guided-exercises/Exercise03_Header/Exercise03.qmd).
 
 ### 4.3.1 Document information
 In the first category, we can define information on our document itself. Some of this information, is already asked when creating the document, namely the title and date. We can however change these options in our YAML header, and add some additional information, such as the date the document was created or modified, abstract information, and DOI information. 
