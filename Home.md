@@ -8,3 +8,8 @@ The different chapters are structured as follows:
 * [Chapter 4](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/wiki/Chapter-4:-Working-with-Quarto): The fourth chapter covers the materials on using Quarto, covering mostly an explanation on what Quarto commands do, with some example files for you to test with.
 * [Chapter 5](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/wiki/Chapter-5:-Creating-templates-using-R-and-Rstudio): In this chapter, we walk you through the creation of some Quarto template documents (html report, powerpoint presentation, and shiny app), using R/Rstudio and the tidyverse package. This chapter is equivalent to chapter 6. The templates that you create are also stored in this repository, for you to use.
 * [Chapter 6](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/wiki/Chapter-6:-Creating-templates-using-Python-and-Visual-Studio-Code): In this chapter, we walk you through the creation of some Quarto template documents (html report, powerpoint presentation, and shiny app), using Python/Visual Studio Code and the pandas/matplotlib/seaborn packages. This chapter is equivalent to chapter 5. The templates that you create are also stored in this repository, for you to use.
+
+**Table of Contents**
+0\. [Home](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/wiki)
+1\. [Chapter 1: About Quarto](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/wiki/Chapter-1:-About-Quarto)
+  1\. [1.1 Overview](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/wiki/Chapter-1:-About-Quarto#11-overview)
