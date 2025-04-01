@@ -10,6 +10,6 @@ The different chapters are structured as follows:
 * [Chapter 6](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/wiki/Chapter-6:-Creating-templates-using-Python-and-Visual-Studio-Code): In this chapter, we walk you through the creation of some Quarto template documents (html report, powerpoint presentation, and shiny app), using Python/Visual Studio Code and the pandas/matplotlib/seaborn packages. This chapter is equivalent to chapter 5. The templates that you create are also stored in this repository, for you to use.
 
 **Table of Contents**
-0\. [Home](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/wiki)
-1\. [Chapter 1: About Quarto](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/wiki/Chapter-1:-About-Quarto)
-  1\. [1.1 Overview](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/wiki/Chapter-1:-About-Quarto#11-overview)
+* [Home](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/wiki)
+* [Chapter 1: About Quarto](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/wiki/Chapter-1:-About-Quarto)
+  * [1.1 Overview](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/wiki/Chapter-1:-About-Quarto#11-overview)
