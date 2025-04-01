@@ -1,12 +1,12 @@
 # Creating Quarto templates with R code
 
-In this chapter, we'll go through three exercises to create Quarto templates using Python and Visual Studio Code. The templates are also stored in this Github repository, should you immediately want to start your own projects using a pre-made template. However, to get to know Quarto a bit better, it can be a useful exercise to go through the creation of the template, to understand what the code does. Additionally, we strongly recommend you to deviate from the instructions, or adapt the template, to make a version that covers your own needs. In the end, the best outcome of these exercises is that you end up with a template that is well suited for your own projects. During this chapter, we will discuss the creation of 3 templates:
+In this chapter, we'll go through three exercises to create Quarto templates using Python and Visual Studio Code. The templates are also stored in this Github repository, should you immediately want to start your own projects using a premade template. However, to get to know Quarto a bit better, it can be a useful exercise to go through the creation of the template, to understand what the code does. Additionally, we strongly recommend you to deviate from the instructions, or adapt the template, to make a version that covers your own needs. In the end, the best outcome of these exercises is that you end up with a template that is well suited for your own projects. During this chapter, we will discuss the creation of 3 templates:
 
 * A template for an HTML report
 * A template for a powerpoint presentation
 * A template for a shiny app.
 
-Note that the materials covered in this chapter are identical to those in Chapter 5, with the only difference being, that the exercises there are based on R, rather than Python. We recommend starting by downloading [this folder](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/Python-templates), which contains the pre-made templates, along with any files you would need (e.g. images, bibliography files, style files). You can also use [this link](https://download-directory.github.io/?url=https%3A%2F%2Fgithub.com%2FZHAW-Services-Research-Data%2FIntroduction-to-Quarto%2Ftree%2Fmain%2FTemplates%2FPython-templates), to immediately start a download of a zip file of the folder.
+Note that the materials covered in this chapter are identical to those in Chapter 5, with the only difference being, that the exercises there are based on R, rather than Python. We recommend starting by downloading [this folder](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/Python-templates), which contains the premade templates, along with any files you would need (e.g. images, bibliography files, style files). You can also use [this link](https://download-directory.github.io/?url=https%3A%2F%2Fgithub.com%2FZHAW-Services-Research-Data%2FIntroduction-to-Quarto%2Ftree%2Fmain%2FTemplates%2FPython-templates), to immediately start a download of a zip file for this folder.
 
 ## 6.1 A template for HTML reports
 ### 6.1.1 Creating your Quarto file
@@ -25,7 +25,7 @@ author: "Your name comes here"
 
 ### 6.1.2  YAML header settings
 * First, we will add some more metadata to the YAML header:
-  * Add a date and a date format in the header. For the example, we can add the current date (automatically on saving the file, the current date is used and updated, in the DD-MM-YYYY format.
+  * Add a date and a date format in the header. For the example, we can add the current date (automatically on saving the file, the current date is used and updated), in the DD-MM-YYYY format.
 
 ```
 date: last-modified
@@ -107,6 +107,7 @@ title: "Your title comes here"
 author: "Your name comes here"
 ```
   * select HTML as the output option, by adding the code `format: pptx` to the YAML header
+
 [[https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/blob/main/images/Pythontemplate_001.png]]
 * Save the file in a folder where you will store your templates. In this case, store it in the folder with the additional files you will need [(this folder)](https://github.com/ZHAW-Services-Research-Data/Introduction-to-Quarto/tree/main/Templates/Python-templates)
 
@@ -226,12 +227,13 @@ abstract: "This template is a quick start for making a shiny app. It includes so
 ```
 
 ### 6.3.3 Adding content
-Content in shiny templates typically consists of three elements:
+* Content in shiny templates typically consists of three elements:
 1. Input elements, that are used to query the user for information
 1. Reactive data, that responds (for examples is filtered), based on these inputs, as well as the interactive plots
 1. Output elements, such as tables or graphs that we created as reactive elements
 
-Additionally, we can specify other aspects, such as creating other panels like a title panel, and creating sections in our report. We will in the next sections briefly discuss how to add these different elements, but we will not go into deep detail, on how the shiny package works in the background. Should you need more information on this topic, we refer you to the shiny reference page, [here](https://shiny.posit.co/getstarted.html)
+* Additionally, we can specify other aspects, such as creating other panels like a title panel, and creating sections in our report. We will in the next sections briefly discuss how to add these different elements, but we will not go into deep detail, on how the shiny package works in the background. Should you need more information on this topic, we refer you to the shiny reference page, [here](https://shiny.posit.co/getstarted.html)
+* For the content in this example, we used data from the Swiss Federal Statistical Office, showing information on the (demographics of) students in Swiss Higher Education Institutions. The data can be downloaded [from this link](https://dam-api.bfs.admin.ch/hub/api/dam/assets/31826380/master).
 
 #### 6.3.3.1 Input elements
 * To add input elements, we can create a code block, where we need to specify the following information:
